@@ -1,0 +1,17 @@
+[
+  {
+    "query_id": "q001",
+    "query": "What is the transformer attention mechanism?",
+    "relevant_chunk_ids": []
+  },
+  {
+    "query_id": "q002",
+    "query": "How does BERT use masked language modeling for pretraining?",
+    "relevant_chunk_ids": []
+  },
+  {
+    "query_id": "q003",
+    "query": "What is the difference between encoder-only and decoder-only transformer architectures?",
+    "relevant_chunk_ids": []
+  }
+]
