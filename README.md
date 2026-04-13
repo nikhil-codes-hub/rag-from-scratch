@@ -276,24 +276,6 @@ No LangChain. No LlamaIndex. No abstractions that hide the mechanics.
 
 ---
 
-## Progress
-
-- [x] Document loader + arXiv PDF parsing + local PDF loading
-- [x] Chunking module (3 strategies)
-- [x] Embedding wrapper + FAISS index
-- [x] Top-k retriever
-- [x] Cross-encoder reranker
-- [x] Manual eval dataset (200 labeled pairs)
-- [x] Evaluation framework (Precision@K, Recall@K, MRR)
-- [x] RAGAS integration
-- [x] LLM integration (Ollama, OpenAI, Azure OpenAI)
-- [x] End-to-end pipeline with CLI
-- [x] Offline mode (local PDFs + cached HuggingFace models)
-- [x] Persistent index (query without re-ingestion)
-- [x] Chunking strategy comparison writeup
-
----
-
 ## Author
 
 Nikhil Lepakshi Krishna — Senior ML/AI Engineer at Amadeus Labs, Bengaluru.
