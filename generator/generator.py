@@ -1,5 +1,5 @@
 """
-LLM-backed answer generator with pluggable Ollama / OpenAI backends.
+LLM-backed answer generator with pluggable Ollama / OpenAI / Azure OpenAI backends.
 
 The generator is the last stage of the pipeline. It formats retrieved chunks
 into a structured prompt, calls the LLM, and returns a GeneratedAnswer with
@@ -10,8 +10,8 @@ Design decisions:
   This prevents hallucination from leaking through the LLM layer.
 - Source attribution is chunk-level, not doc-level: the caller can always walk up to
   the doc via chunk.metadata['title'].
-- Two backends (Ollama, OpenAI) share one prompt template. Backend selection is
-  config-driven — no code changes needed to switch.
+- Three backends (Ollama, OpenAI, Azure OpenAI) share one prompt template. Backend
+  selection is config-driven — no code changes needed to switch.
 """
 
 import logging
@@ -65,6 +65,15 @@ class Generator:
         self.ollama_model: str = llm_cfg.get("model", "llama3")
         self.openai_model: str = llm_cfg.get("openai_model", "gpt-4o-mini")
         self.ollama_host: str = llm_cfg.get("ollama_host", "http://localhost:11434")
+        # Azure OpenAI settings (env-var driven)
+        self.azure_deployment: str = llm_cfg.get(
+            "azure_deployment",
+            os.environ.get("AZURE_OPENAI_DEPLOYMENT", "gpt-4o-mini"),
+        )
+        self.azure_api_version: str = llm_cfg.get(
+            "azure_api_version",
+            os.environ.get("AZURE_OPENAI_API_VERSION", "2024-06-01"),
+        )
 
     def generate(
         self, query: str, context_chunks: list[RetrievedChunk]
@@ -88,9 +97,12 @@ class Generator:
         elif self.backend == "openai":
             answer_text = self._call_openai(prompt)
             model_used = self.openai_model
+        elif self.backend == "azure_openai":
+            answer_text = self._call_azure_openai(prompt)
+            model_used = self.azure_deployment
         else:
             raise ValueError(
-                f"Unknown LLM backend: '{self.backend}'. Choose from: ollama, openai."
+                f"Unknown LLM backend: '{self.backend}'. Choose from: ollama, openai, azure_openai."
             )
 
         return GeneratedAnswer(
@@ -161,6 +173,72 @@ class Generator:
         client = OpenAI(api_key=api_key)
         response = client.chat.completions.create(
             model=self.openai_model,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.1,
+        )
+        return response.choices[0].message.content.strip()
+
+    def _call_azure_openai(self, prompt: str) -> str:
+        """Call Azure OpenAI via the openai SDK's AzureOpenAI client.
+
+        Supports two auth modes:
+        1. Azure AD (Entra ID) token auth — uses AZURE_TENANT_ID, AZURE_CLIENT_ID,
+           AZURE_CLIENT_SECRET to obtain a bearer token.
+        2. API key auth — falls back to AZURE_OPENAI_API_KEY if tenant vars are absent.
+        """
+        try:
+            from openai import AzureOpenAI
+        except ImportError as exc:
+            raise ImportError(
+                "openai package not installed. Run: pip install openai"
+            ) from exc
+
+        endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT")
+        if not endpoint:
+            raise RuntimeError("AZURE_OPENAI_ENDPOINT environment variable not set.")
+
+        # Prefer Azure AD token auth if service principal credentials are available
+        tenant_id = os.environ.get("AZURE_TENANT_ID")
+        client_id = os.environ.get("AZURE_CLIENT_ID")
+        client_secret = os.environ.get("AZURE_CLIENT_SECRET")
+
+        if tenant_id and client_id and client_secret:
+            try:
+                from azure.identity import ClientSecretCredential, get_bearer_token_provider
+            except ImportError as exc:
+                raise ImportError(
+                    "azure-identity package not installed. Run: pip install azure-identity"
+                ) from exc
+
+            credential = ClientSecretCredential(
+                tenant_id=tenant_id,
+                client_id=client_id,
+                client_secret=client_secret,
+            )
+            token_provider = get_bearer_token_provider(
+                credential, "https://cognitiveservices.azure.com/.default"
+            )
+            client = AzureOpenAI(
+                azure_endpoint=endpoint,
+                azure_ad_token_provider=token_provider,
+                api_version=self.azure_api_version,
+            )
+        else:
+            # Fallback to API key auth
+            api_key = os.environ.get("AZURE_OPENAI_API_KEY")
+            if not api_key:
+                raise RuntimeError(
+                    "Azure OpenAI requires either (AZURE_TENANT_ID + AZURE_CLIENT_ID + "
+                    "AZURE_CLIENT_SECRET) for AD auth, or AZURE_OPENAI_API_KEY for key auth."
+                )
+            client = AzureOpenAI(
+                azure_endpoint=endpoint,
+                api_key=api_key,
+                api_version=self.azure_api_version,
+            )
+
+        response = client.chat.completions.create(
+            model=self.azure_deployment,
             messages=[{"role": "user", "content": prompt}],
             temperature=0.1,
         )

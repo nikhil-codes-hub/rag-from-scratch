@@ -62,6 +62,9 @@ class BGEEmbedder:
         self._model = self._model.to(device)
         logger.info("Embedding model on device: %s", device)
 
+        # BGE query prefix is only needed for BGE models
+        self._use_query_prefix = "bge" in self.model_name.lower()
+
     # ------------------------------------------------------------------
     # Public API
     # ------------------------------------------------------------------
@@ -92,7 +95,7 @@ class BGEEmbedder:
         Returns:
             np.ndarray of shape (768,), float32, L2-normalized.
         """
-        result = self._embed_texts([query], add_prefix=True)
+        result = self._embed_texts([query], add_prefix=self._use_query_prefix)
         return result[0]
 
     def load_or_compute(

@@ -13,7 +13,7 @@ chunking:
   semantic_threshold: 0.75   # cosine similarity threshold for semantic chunker
 
 embeddings:
-  model: BAAI/bge-base-en-v1.5
+  model: sentence-transformers/all-MiniLM-L6-v2
   batch_size: 32
   cache_dir: data/embeddings
   normalize: true
@@ -27,13 +27,19 @@ retriever:
   k: 10
 
 reranker:
-  model: BAAI/bge-reranker-base
+  model: BAAI/bge-reranker-v2-m3
   top_n: 5
 
 llm:
-  backend: ollama     # ollama | openai
+  backend: azure_openai  # ollama | openai | azure_openai
   model: llama3
   openai_model: gpt-4o-mini
+  # Azure OpenAI — reads from env vars by default:
+  #   AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_API_KEY,
+  #   AZURE_OPENAI_DEPLOYMENT, AZURE_OPENAI_API_VERSION
+  # Or override here:
+  # azure_deployment: gpt-4o-mini
+  # azure_api_version: "2024-06-01"
 
 eval:
   labeled_pairs_path: eval/labeled_pairs.json

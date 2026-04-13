@@ -1,17 +1,1805 @@
 [
   {
     "query_id": "q001",
-    "query": "What is the transformer attention mechanism?",
-    "relevant_chunk_ids": []
+    "query": "What is the transformer self-attention mechanism?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_3",
+      "1706.03762v1_chunk_9"
+    ],
+    "ground_truth_answer": "Self-attention, or scaled dot-product attention, computes a weighted sum of value vectors where the weights are determined by the dot product of query and key vectors, scaled by the square root of the key dimension. This allows the model to attend to all positions in the input sequence simultaneously."
   },
   {
     "query_id": "q002",
     "query": "How does BERT use masked language modeling for pretraining?",
-    "relevant_chunk_ids": []
+    "relevant_chunk_ids": [
+      "1810.04805v2_chunk_40",
+      "1810.04805v2_chunk_0"
+    ],
+    "ground_truth_answer": "BERT randomly masks 15% of input tokens and trains the model to predict them from bidirectional context. This masked language modeling (MLM) objective forces the model to learn deep bidirectional representations, unlike left-to-right language models."
   },
   {
     "query_id": "q003",
     "query": "What is the difference between encoder-only and decoder-only transformer architectures?",
-    "relevant_chunk_ids": []
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_0",
+      "1706.03762v1_chunk_3",
+      "1810.04805v2_chunk_0"
+    ],
+    "ground_truth_answer": "Encoder-only architectures like BERT process the full input bidirectionally and are suited for understanding tasks. Decoder-only architectures like GPT use causal (left-to-right) masking and are suited for generation tasks. The original Transformer uses both encoder and decoder stacks for sequence-to-sequence tasks."
+  },
+  {
+    "query_id": "q004",
+    "query": "What is multi-head attention and why is it used?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_7",
+      "1706.03762v1_chunk_12"
+    ],
+    "ground_truth_answer": "Multi-head attention runs multiple attention heads in parallel, each with different learned linear projections of queries, keys, and values. This allows the model to jointly attend to information from different representation subspaces at different positions, capturing richer relational patterns than a single attention head."
+  },
+  {
+    "query_id": "q005",
+    "query": "How does positional encoding work in the original Transformer?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_3",
+      "1706.03762v1_chunk_16"
+    ],
+    "ground_truth_answer": "The original Transformer uses sinusoidal positional encodings added to input embeddings. The encoding uses sine and cosine functions of different frequencies for each dimension, allowing the model to learn relative positions since any fixed offset can be represented as a linear function of the position."
+  },
+  {
+    "query_id": "q006",
+    "query": "What is the GPT-3 architecture and how large is it?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_19",
+      "2005.14165v4_chunk_51"
+    ],
+    "ground_truth_answer": "GPT-3 is a 175 billion parameter autoregressive language model using a decoder-only Transformer architecture. It uses 96 layers, 96 attention heads, and a model dimension of 12288. It demonstrates strong few-shot learning capabilities without fine-tuning."
+  },
+  {
+    "query_id": "q007",
+    "query": "What is few-shot learning in the context of large language models?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_111",
+      "2005.14165v4_chunk_0"
+    ],
+    "ground_truth_answer": "Few-shot learning in LLMs refers to providing a few examples of a task in the prompt (in-context learning) without updating model weights. GPT-3 demonstrated that sufficiently large language models can perform tasks with just a few demonstrations, approaching or matching fine-tuned model performance."
+  },
+  {
+    "query_id": "q008",
+    "query": "How does BERT's next sentence prediction objective work?",
+    "relevant_chunk_ids": [
+      "1810.04805v2_chunk_40",
+      "1810.04805v2_chunk_11"
+    ],
+    "ground_truth_answer": "In next sentence prediction (NSP), BERT is trained on pairs of sentences where 50% are actual consecutive sentences (labeled IsNext) and 50% are random pairs (labeled NotNext). The model learns to predict whether the second sentence follows the first, capturing inter-sentence coherence for tasks like question answering and natural language inference."
+  },
+  {
+    "query_id": "q009",
+    "query": "What is the feed-forward network in a Transformer block?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_4",
+      "1706.03762v1_chunk_8"
+    ],
+    "ground_truth_answer": "Each Transformer block contains a position-wise feed-forward network applied independently to each position. It consists of two linear transformations with a ReLU activation in between: FFN(x) = max(0, xW1 + b1)W2 + b2. The inner dimension is typically 4x the model dimension."
+  },
+  {
+    "query_id": "q010",
+    "query": "What is the BLEU score and how is it used to evaluate machine translation?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_16",
+      "1706.03762v1_chunk_15"
+    ],
+    "ground_truth_answer": "BLEU (Bilingual Evaluation Understudy) measures the precision of n-gram overlap between machine-generated translations and reference translations. It uses a brevity penalty to discourage overly short outputs. Higher BLEU scores indicate closer matches to human translations."
+  },
+  {
+    "query_id": "q011",
+    "query": "What is layer normalization and where is it applied in Transformers?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_4",
+      "1706.03762v1_chunk_3"
+    ],
+    "ground_truth_answer": "Layer normalization normalizes activations across the feature dimension for each individual sample, stabilizing training. In the original Transformer it is applied after each sub-layer (post-norm), while modern implementations apply it before (pre-norm) for better training stability at scale."
+  },
+  {
+    "query_id": "q012",
+    "query": "How does dropout regularization work in Transformers?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_14",
+      "1706.03762v1_chunk_22"
+    ],
+    "ground_truth_answer": "Dropout is applied to the output of each sub-layer before it is added to the sub-layer input and normalized, as well as to the attention weights. The original Transformer uses a dropout rate of 0.1, randomly zeroing elements during training to prevent overfitting."
+  },
+  {
+    "query_id": "q013",
+    "query": "What is the scaling factor in scaled dot-product attention?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_5",
+      "1706.03762v1_chunk_9"
+    ],
+    "ground_truth_answer": "The dot products of queries and keys are scaled by 1/sqrt(d_k), where d_k is the dimension of the key vectors. This prevents the dot products from growing too large in magnitude for high-dimensional vectors, which would push softmax into regions with extremely small gradients."
+  },
+  {
+    "query_id": "q014",
+    "query": "What datasets were used to pretrain BERT?",
+    "relevant_chunk_ids": [
+      "1810.04805v2_chunk_40",
+      "1810.04805v2_chunk_8"
+    ],
+    "ground_truth_answer": "BERT was pretrained on the BooksCorpus (800M words) and English Wikipedia (2,500M words). The combined corpus provides a diverse mix of narrative and encyclopedic text, giving the model broad language understanding."
+  },
+  {
+    "query_id": "q015",
+    "query": "What is the difference between BERT-base and BERT-large?",
+    "relevant_chunk_ids": [
+      "1810.04805v2_chunk_8",
+      "1810.04805v2_chunk_18"
+    ],
+    "ground_truth_answer": "BERT-base has 12 layers, 768 hidden dimensions, 12 attention heads, and 110M parameters. BERT-large has 24 layers, 1024 hidden dimensions, 16 attention heads, and 340M parameters. BERT-large consistently outperforms BERT-base across NLU benchmarks."
+  },
+  {
+    "query_id": "q016",
+    "query": "How does in-context learning work in GPT-3?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_53",
+      "2005.14165v4_chunk_87"
+    ],
+    "ground_truth_answer": "In-context learning allows GPT-3 to perform tasks by conditioning on a natural language description and/or demonstrations provided in the prompt, without gradient updates. The model generates responses by pattern-matching from its pretraining distribution, adapting to the task specified in the context window."
+  },
+  {
+    "query_id": "q017",
+    "query": "What is the residual connection in a Transformer?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_4",
+      "1706.03762v1_chunk_16"
+    ],
+    "ground_truth_answer": "Residual connections (skip connections) add the input of each sub-layer to its output before layer normalization: output = LayerNorm(x + Sublayer(x)). This facilitates gradient flow through deep networks and allows the model to learn identity mappings when needed."
+  },
+  {
+    "query_id": "q018",
+    "query": "What is the WordPiece tokenization used by BERT?",
+    "relevant_chunk_ids": [
+      "1810.04805v2_chunk_10",
+      "1810.04805v2_chunk_50"
+    ],
+    "ground_truth_answer": "WordPiece is a subword tokenization algorithm that splits words into frequent subword units. It uses a vocabulary of 30,000 tokens built from the training corpus. Unknown words are broken into known subword pieces, prefixed with ## for continuation tokens, handling out-of-vocabulary words gracefully."
+  },
+  {
+    "query_id": "q019",
+    "query": "How does GPT-3 perform zero-shot tasks?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_35",
+      "2005.14165v4_chunk_45"
+    ],
+    "ground_truth_answer": "In zero-shot setting, GPT-3 receives only a natural language description of the task with no examples. The model relies entirely on its pretrained knowledge to generate an appropriate response. Performance varies by task, with some tasks achieving competitive results without any demonstrations."
+  },
+  {
+    "query_id": "q020",
+    "query": "What is the encoder-decoder attention mechanism in the original Transformer?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_3",
+      "1706.03762v1_chunk_0"
+    ],
+    "ground_truth_answer": "In encoder-decoder attention, the queries come from the decoder layer while the keys and values come from the encoder output. This allows every position in the decoder to attend over all positions in the input sequence, enabling the decoder to focus on relevant parts of the source when generating each output token."
+  },
+  {
+    "query_id": "q021",
+    "query": "What is the vision transformer (ViT) architecture?",
+    "relevant_chunk_ids": [
+      "2010.11929v2_chunk_21",
+      "2010.11929v2_chunk_5"
+    ],
+    "ground_truth_answer": "ViT splits an image into fixed-size patches (e.g., 16x16), linearly embeds each patch, adds position embeddings, and feeds the resulting sequence to a standard Transformer encoder. A classification token is prepended, and its final representation is used for image classification."
+  },
+  {
+    "query_id": "q022",
+    "query": "How does ViT handle image patches as tokens?",
+    "relevant_chunk_ids": [
+      "2010.11929v2_chunk_26",
+      "2010.11929v2_chunk_19"
+    ],
+    "ground_truth_answer": "ViT reshapes an image of resolution HxW into a sequence of N flattened 2D patches, where N = HW/P^2 and P is the patch size. Each patch is linearly projected to a D-dimensional embedding, creating a sequence of token embeddings analogous to word embeddings in NLP Transformers."
+  },
+  {
+    "query_id": "q023",
+    "query": "What is contrastive learning in CLIP?",
+    "relevant_chunk_ids": [
+      "2103.00020v1_chunk_67",
+      "2103.00020v1_chunk_116"
+    ],
+    "ground_truth_answer": "CLIP uses contrastive learning to jointly train an image encoder and text encoder by maximizing the cosine similarity of matched image-text pairs while minimizing similarity of unmatched pairs. It is trained on 400 million image-text pairs from the internet, learning transferable visual representations."
+  },
+  {
+    "query_id": "q024",
+    "query": "What is zero-shot image classification with CLIP?",
+    "relevant_chunk_ids": [
+      "2103.00020v1_chunk_25",
+      "2103.00020v1_chunk_64"
+    ],
+    "ground_truth_answer": "CLIP performs zero-shot image classification by encoding class names as text prompts (e.g., 'a photo of a {class}') and computing cosine similarity between the image embedding and each text embedding. The class with highest similarity is the prediction, requiring no task-specific training data."
+  },
+  {
+    "query_id": "q025",
+    "query": "What is the T5 text-to-text framework?",
+    "relevant_chunk_ids": [
+      "1910.10683v4_chunk_12",
+      "1910.10683v4_chunk_40"
+    ],
+    "ground_truth_answer": "T5 (Text-to-Text Transfer Transformer) casts every NLP task as a text-to-text problem: both input and output are text strings. Tasks are distinguished by a text prefix (e.g., 'translate English to German:', 'summarize:'). This unified framework allows the same model, loss function, and hyperparameters across all tasks."
+  },
+  {
+    "query_id": "q026",
+    "query": "What pretraining objective does T5 use?",
+    "relevant_chunk_ids": [
+      "1910.10683v4_chunk_99",
+      "1910.10683v4_chunk_31"
+    ],
+    "ground_truth_answer": "T5 uses a span corruption objective where random contiguous spans of tokens are replaced with sentinel tokens, and the model is trained to generate the original spans. This is a denoising autoencoder approach that forces the model to reconstruct masked portions of text."
+  },
+  {
+    "query_id": "q027",
+    "query": "What is the difference between GPT and BERT pretraining?",
+    "relevant_chunk_ids": [
+      "1810.04805v2_chunk_8",
+      "1810.04805v2_chunk_40",
+      "1810.04805v2_chunk_18"
+    ],
+    "ground_truth_answer": "GPT uses autoregressive (left-to-right) language modeling where the model predicts the next token. BERT uses masked language modeling where random tokens are masked and predicted from bidirectional context. GPT is better suited for generation while BERT excels at understanding tasks requiring full context."
+  },
+  {
+    "query_id": "q028",
+    "query": "How does the Transformer handle variable-length sequences?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_3",
+      "1706.03762v1_chunk_22"
+    ],
+    "ground_truth_answer": "The Transformer uses padding to batch variable-length sequences and applies attention masking to prevent attending to padding tokens. Positional encodings provide sequence position information regardless of length, and the self-attention mechanism naturally handles any sequence length up to the maximum context window."
+  },
+  {
+    "query_id": "q029",
+    "query": "What is the Chinchilla scaling law for language models?",
+    "relevant_chunk_ids": [
+      "2203.15556v1_chunk_23",
+      "2203.15556v1_chunk_24"
+    ],
+    "ground_truth_answer": "Chinchilla scaling laws show that for compute-optimal training, model size and training data should be scaled equally. Specifically, the number of training tokens should be approximately 20x the number of parameters. This means many existing LLMs are significantly undertrained relative to their size."
+  },
+  {
+    "query_id": "q030",
+    "query": "How does AlphaFold predict protein structure?",
+    "relevant_chunk_ids": [
+      "2107.03374v2_chunk_15",
+      "2107.03374v2_chunk_1"
+    ],
+    "ground_truth_answer": "AlphaFold uses a neural network architecture with an Evoformer module that processes multiple sequence alignments and pairwise features. It iteratively refines 3D atomic coordinates using an equivariant structure module, achieving near-experimental accuracy in protein structure prediction."
+  },
+  {
+    "query_id": "q031",
+    "query": "What is reinforcement learning from human feedback (RLHF)?",
+    "relevant_chunk_ids": [
+      "2203.02155v1_chunk_10",
+      "2203.02155v1_chunk_25"
+    ],
+    "ground_truth_answer": "RLHF trains a reward model from human preference comparisons between model outputs, then uses that reward model to fine-tune the language model via proximal policy optimization (PPO). This aligns model behavior with human preferences for helpfulness, harmlessness, and honesty."
+  },
+  {
+    "query_id": "q032",
+    "query": "What is the InstructGPT approach to alignment?",
+    "relevant_chunk_ids": [
+      "2203.02155v1_chunk_47",
+      "2203.02155v1_chunk_48"
+    ],
+    "ground_truth_answer": "InstructGPT uses a three-step process: (1) supervised fine-tuning on human-written demonstrations, (2) training a reward model on human preference rankings, (3) optimizing the policy with PPO against the reward model. A 1.3B InstructGPT model is preferred over the 175B GPT-3 by human evaluators."
+  },
+  {
+    "query_id": "q033",
+    "query": "What is the mixture of experts (MoE) architecture?",
+    "relevant_chunk_ids": [
+      "2101.03961v3_chunk_9",
+      "2101.03961v3_chunk_8"
+    ],
+    "ground_truth_answer": "Mixture of Experts (MoE) uses a gating network to route each input token to a subset of expert sub-networks. This allows scaling model capacity (total parameters) without proportionally increasing computation per token, since only a fraction of experts are activated for each input."
+  },
+  {
+    "query_id": "q034",
+    "query": "How does the Switch Transformer improve MoE efficiency?",
+    "relevant_chunk_ids": [
+      "2101.03961v3_chunk_14",
+      "2101.03961v3_chunk_15"
+    ],
+    "ground_truth_answer": "The Switch Transformer simplifies MoE routing by sending each token to only one expert (top-1 routing) instead of multiple experts. This reduces communication costs and improves training stability while maintaining the capacity benefits of MoE, achieving 7x speedups over dense models."
+  },
+  {
+    "query_id": "q035",
+    "query": "What is the DPO (Direct Preference Optimization) approach?",
+    "relevant_chunk_ids": [
+      "2305.18290v2_chunk_4",
+      "2305.18290v2_chunk_27"
+    ],
+    "ground_truth_answer": "DPO directly optimizes a language model to satisfy human preferences without fitting a separate reward model or using reinforcement learning. It reparameterizes the RLHF objective to derive a simple classification loss on preference pairs, making alignment simpler and more stable than PPO-based methods."
+  },
+  {
+    "query_id": "q036",
+    "query": "What is knowledge distillation in neural networks?",
+    "relevant_chunk_ids": [
+      "1503.02531v1_chunk_8",
+      "1503.02531v1_chunk_0"
+    ],
+    "ground_truth_answer": "Knowledge distillation transfers knowledge from a large teacher model to a smaller student model by training the student to match the teacher's soft probability distribution (softmax outputs with temperature scaling). The student learns from the teacher's dark knowledge \u2014 the relative probabilities assigned to incorrect classes."
+  },
+  {
+    "query_id": "q037",
+    "query": "What is LoRA and how does it enable efficient fine-tuning?",
+    "relevant_chunk_ids": [
+      "2106.09685v2_chunk_4",
+      "2106.09685v2_chunk_22"
+    ],
+    "ground_truth_answer": "LoRA (Low-Rank Adaptation) freezes pretrained model weights and injects trainable low-rank decomposition matrices (A and B) into each layer. Instead of updating the full weight matrix W, it learns a low-rank update: W + BA, where B and A have much smaller dimensions. This reduces trainable parameters by 10,000x while matching full fine-tuning performance."
+  },
+  {
+    "query_id": "q038",
+    "query": "What is the Flash Attention algorithm?",
+    "relevant_chunk_ids": [
+      "2205.14135v2_chunk_18",
+      "2205.14135v2_chunk_10"
+    ],
+    "ground_truth_answer": "FlashAttention is an IO-aware exact attention algorithm that reduces memory reads/writes between GPU HBM and SRAM by tiling the attention computation. It avoids materializing the full NxN attention matrix in HBM, achieving 2-4x wall-clock speedup and enabling longer context lengths with linear memory scaling."
+  },
+  {
+    "query_id": "q039",
+    "query": "What is the RoPE (Rotary Position Embedding) method?",
+    "relevant_chunk_ids": [
+      "2104.09864v5_chunk_14",
+      "2104.09864v5_chunk_4"
+    ],
+    "ground_truth_answer": "RoPE encodes position information by rotating query and key vectors in pairs of dimensions using rotation matrices. The rotation angle is a function of the absolute position, but the dot product between rotated queries and keys depends only on relative position, naturally encoding relative positional information while using absolute position values."
+  },
+  {
+    "query_id": "q040",
+    "query": "What is the retrieval-augmented generation (RAG) paradigm?",
+    "relevant_chunk_ids": [
+      "2005.11401v4_chunk_22",
+      "2005.11401v4_chunk_29"
+    ],
+    "ground_truth_answer": "RAG combines a parametric language model with a non-parametric retrieval component. Given a query, it retrieves relevant documents from an external corpus using a dense retriever, then conditions the generator on both the query and retrieved documents to produce the output. This allows the model to access up-to-date knowledge without retraining."
+  },
+  {
+    "query_id": "q041",
+    "query": "How does DPR (Dense Passage Retrieval) work?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_6",
+      "2004.04906v2_chunk_7"
+    ],
+    "ground_truth_answer": "DPR uses two separate BERT encoders \u2014 one for questions and one for passages \u2014 to map them to dense vector representations. Retrieval is performed by computing the dot product between the question vector and all passage vectors. The encoders are trained on question-passage pairs with in-batch negatives."
+  },
+  {
+    "query_id": "q042",
+    "query": "What is the difference between sparse and dense retrieval?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_6",
+      "2005.11401v4_chunk_29"
+    ],
+    "ground_truth_answer": "Sparse retrieval (e.g., BM25, TF-IDF) matches documents based on exact lexical overlap using sparse bag-of-words vectors. Dense retrieval encodes queries and documents into dense vector representations using neural networks and matches by vector similarity. Dense retrieval captures semantic similarity beyond keyword matching but requires training data."
+  },
+  {
+    "query_id": "q043",
+    "query": "What is the chain-of-thought prompting technique?",
+    "relevant_chunk_ids": [
+      "2201.11903v6_chunk_13",
+      "2201.11903v6_chunk_0"
+    ],
+    "ground_truth_answer": "Chain-of-thought (CoT) prompting provides exemplars that include intermediate reasoning steps before the final answer. This encourages the model to decompose complex problems into sequential reasoning steps, significantly improving performance on arithmetic, commonsense, and symbolic reasoning tasks."
+  },
+  {
+    "query_id": "q044",
+    "query": "How does batch normalization differ from layer normalization?",
+    "relevant_chunk_ids": [
+      "1607.06450v1_chunk_32",
+      "1607.06450v1_chunk_31"
+    ],
+    "ground_truth_answer": "Batch normalization normalizes across the batch dimension for each feature, computing statistics over all examples in a mini-batch. Layer normalization normalizes across the feature dimension for each individual example, making it independent of batch size. Layer normalization is preferred in Transformers because it works with variable-length sequences and small batch sizes."
+  },
+  {
+    "query_id": "q045",
+    "query": "What is the GPT-2 architecture?",
+    "relevant_chunk_ids": [
+      "1902.10909v1_chunk_18",
+      "1902.10909v1_chunk_6"
+    ],
+    "ground_truth_answer": "GPT-2 is a 1.5 billion parameter decoder-only Transformer trained on WebText (40GB of internet text). It uses 48 layers, 1600-dimensional embeddings, and a context window of 1024 tokens. GPT-2 demonstrated that language models can perform downstream tasks in a zero-shot setting without explicit supervision."
+  },
+  {
+    "query_id": "q046",
+    "query": "What is the XLNet pretraining method?",
+    "relevant_chunk_ids": [
+      "1906.08237v2_chunk_0",
+      "1906.08237v2_chunk_22"
+    ],
+    "ground_truth_answer": "XLNet uses a permutation language modeling objective that considers all possible orderings of the input sequence. This captures bidirectional context like BERT while maintaining autoregressive factorization, avoiding the pretrain-finetune discrepancy caused by BERT's [MASK] tokens. It also integrates ideas from Transformer-XL for longer context."
+  },
+  {
+    "query_id": "q047",
+    "query": "What is the GLUE benchmark?",
+    "relevant_chunk_ids": [
+      "1804.07461v3_chunk_6",
+      "1804.07461v3_chunk_12"
+    ],
+    "ground_truth_answer": "GLUE (General Language Understanding Evaluation) is a benchmark of nine NLU tasks including sentiment analysis (SST-2), natural language inference (MNLI, RTE), paraphrase detection (QQP, MRPC), and textual similarity (STS-B). It measures how well models capture general-purpose language understanding."
+  },
+  {
+    "query_id": "q048",
+    "query": "What is the RoBERTa pretraining improvement over BERT?",
+    "relevant_chunk_ids": [
+      "1907.11692v1_chunk_0",
+      "1907.11692v1_chunk_25"
+    ],
+    "ground_truth_answer": "RoBERTa improves on BERT by: (1) training longer with bigger batches on more data, (2) removing the next sentence prediction objective, (3) training on longer sequences, and (4) dynamically changing the masking pattern during training. These changes alone significantly improve downstream task performance."
+  },
+  {
+    "query_id": "q049",
+    "query": "What is the BART denoising autoencoder?",
+    "relevant_chunk_ids": [
+      "1910.13461v1_chunk_3",
+      "1910.13461v1_chunk_5"
+    ],
+    "ground_truth_answer": "BART is a denoising autoencoder with a bidirectional encoder and autoregressive decoder. It is pretrained by corrupting text with various noise functions (token masking, deletion, infilling, sentence permutation, document rotation) and learning to reconstruct the original. It excels at generation tasks like summarization."
+  },
+  {
+    "query_id": "q050",
+    "query": "What is the ELECTRA pretraining approach?",
+    "relevant_chunk_ids": [
+      "2003.10555v1_chunk_23",
+      "2003.10555v1_chunk_26"
+    ],
+    "ground_truth_answer": "ELECTRA uses a replaced token detection task instead of masked language modeling. A small generator network replaces some input tokens with plausible alternatives, and the main discriminator model learns to identify which tokens were replaced. This is more sample-efficient than MLM because the model learns from all input tokens, not just the 15% that are masked."
+  },
+  {
+    "query_id": "q051",
+    "query": "What is the attention mechanism in graph neural networks?",
+    "relevant_chunk_ids": [
+      "1710.10903v3_chunk_28",
+      "1710.10903v3_chunk_13"
+    ],
+    "ground_truth_answer": "Graph Attention Networks (GAT) apply masked self-attention over graph neighborhoods. For each node, attention coefficients are computed over its neighbors using a shared attention mechanism, then softmax-normalized. This allows nodes to weight their neighbors differently based on learned importance, unlike GCNs which use fixed aggregation weights."
+  },
+  {
+    "query_id": "q052",
+    "query": "How do generative adversarial networks (GANs) work?",
+    "relevant_chunk_ids": [
+      "1406.2661v1_chunk_0",
+      "1406.2661v1_chunk_4"
+    ],
+    "ground_truth_answer": "GANs consist of a generator that produces synthetic samples and a discriminator that distinguishes real from generated samples. They are trained adversarially in a minimax game: the generator tries to fool the discriminator while the discriminator tries to correctly classify real vs. fake. At equilibrium, the generator produces samples indistinguishable from real data."
+  },
+  {
+    "query_id": "q053",
+    "query": "What is the variational autoencoder (VAE)?",
+    "relevant_chunk_ids": [
+      "1312.6114v11_chunk_19",
+      "1312.6114v11_chunk_21"
+    ],
+    "ground_truth_answer": "A VAE is a generative model that learns a latent representation by encoding inputs to a distribution (typically Gaussian) in latent space and decoding samples from that distribution. It is trained by maximizing a variational lower bound (ELBO) on the data log-likelihood, consisting of a reconstruction term and a KL divergence regularizer."
+  },
+  {
+    "query_id": "q054",
+    "query": "What is the diffusion model approach to image generation?",
+    "relevant_chunk_ids": [
+      "2006.11239v2_chunk_6",
+      "2006.11239v2_chunk_35"
+    ],
+    "ground_truth_answer": "Diffusion models generate images by learning to reverse a gradual noising process. The forward process adds Gaussian noise over T steps until the data becomes pure noise. The reverse process trains a neural network to iteratively denoise, generating high-quality images from random noise. DDPMs achieve image quality competitive with GANs."
+  },
+  {
+    "query_id": "q055",
+    "query": "What is the stable diffusion model?",
+    "relevant_chunk_ids": [
+      "2112.10752v2_chunk_45",
+      "2112.10752v2_chunk_67"
+    ],
+    "ground_truth_answer": "Stable Diffusion applies the diffusion process in a lower-dimensional latent space rather than pixel space. An autoencoder first compresses images to latent representations, and the diffusion model operates on these latents. This dramatically reduces computational cost while maintaining generation quality, enabling high-resolution image synthesis."
+  },
+  {
+    "query_id": "q056",
+    "query": "What is the cross-entropy loss function used in classification?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_14",
+      "1810.04805v2_chunk_13"
+    ],
+    "ground_truth_answer": "Cross-entropy loss measures the difference between predicted probability distributions and true labels. For classification, it is -sum(y_i * log(p_i)) where y_i is the one-hot true label and p_i is the predicted probability. It penalizes confident wrong predictions heavily and is the standard training objective for classification in Transformers."
+  },
+  {
+    "query_id": "q057",
+    "query": "What is the Adam optimizer and why is it popular for training Transformers?",
+    "relevant_chunk_ids": [
+      "1412.6980v9_chunk_16",
+      "1412.6980v9_chunk_23"
+    ],
+    "ground_truth_answer": "Adam combines momentum (first moment) with RMSProp (second moment) to adaptively set per-parameter learning rates. It maintains exponential moving averages of gradients and squared gradients, with bias correction for early training steps. Its adaptive learning rates handle the varying gradient scales across Transformer layers well."
+  },
+  {
+    "query_id": "q058",
+    "query": "What is gradient clipping and why is it used in Transformer training?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_3",
+      "1706.03762v1_chunk_14"
+    ],
+    "ground_truth_answer": "Gradient clipping limits the norm of gradients to a maximum value during training, preventing gradient explosions that can destabilize optimization. In Transformer training, gradients can spike due to sharp loss landscapes, and clipping (typically to norm 1.0) ensures stable updates."
+  },
+  {
+    "query_id": "q059",
+    "query": "What is the learning rate warmup schedule in Transformer training?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_13",
+      "1706.03762v1_chunk_22"
+    ],
+    "ground_truth_answer": "Warmup linearly increases the learning rate from 0 to the target value over the first few thousand training steps, then decays it. This prevents early training instability when the model parameters are randomly initialized and loss landscapes are sharp. The original Transformer uses warmup_steps=4000."
+  },
+  {
+    "query_id": "q060",
+    "query": "What is the BPE (Byte Pair Encoding) tokenization method?",
+    "relevant_chunk_ids": [
+      "1508.07909v5_chunk_7",
+      "1508.07909v5_chunk_3"
+    ],
+    "ground_truth_answer": "BPE starts with a character-level vocabulary and iteratively merges the most frequent adjacent pairs to form new subword tokens. This creates a vocabulary that balances between character-level and word-level, handling rare and unseen words by breaking them into known subword units. GPT models use a byte-level variant of BPE."
+  },
+  {
+    "query_id": "q061",
+    "query": "What is the difference between causal and bidirectional attention masks?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_12",
+      "1706.03762v1_chunk_11",
+      "1706.03762v1_chunk_3"
+    ],
+    "ground_truth_answer": "Causal (autoregressive) masking prevents each position from attending to subsequent positions, ensuring left-to-right generation. Bidirectional attention allows each position to attend to all positions in the sequence. GPT uses causal masking for generation; BERT uses bidirectional for understanding. The original Transformer decoder uses causal self-attention."
+  },
+  {
+    "query_id": "q062",
+    "query": "What is the concept of attention heads specialization?",
+    "relevant_chunk_ids": [
+      "1906.04341v1_chunk_27",
+      "1906.04341v1_chunk_19"
+    ],
+    "ground_truth_answer": "Individual attention heads in multi-head attention learn to specialize in different linguistic patterns. Analysis shows some heads attend to syntactic relations (subject-verb), others to positional patterns (previous/next token), and others to semantic relationships. This specialization emerges from training without explicit supervision."
+  },
+  {
+    "query_id": "q063",
+    "query": "What is the Mixture of Experts gating mechanism?",
+    "relevant_chunk_ids": [
+      "2101.03961v3_chunk_8",
+      "2101.03961v3_chunk_55"
+    ],
+    "ground_truth_answer": "The gating mechanism is a learned router that determines which expert(s) each input token is sent to. It typically uses a softmax over expert scores derived from a linear projection of the input. Load balancing losses are added to prevent all tokens from routing to the same few experts."
+  },
+  {
+    "query_id": "q064",
+    "query": "What is the KV-cache optimization for autoregressive inference?",
+    "relevant_chunk_ids": [
+      "2205.14135v2_chunk_8",
+      "2205.14135v2_chunk_14"
+    ],
+    "ground_truth_answer": "KV-cache stores the key and value tensors from previous decoding steps so they don't need to be recomputed at each new token generation. This reduces the per-step computation from O(n^2) to O(n) but requires memory proportional to sequence length times number of layers and attention heads."
+  },
+  {
+    "query_id": "q065",
+    "query": "What is the SwiGLU activation function?",
+    "relevant_chunk_ids": [
+      "2002.05202v1_chunk_1",
+      "2002.05202v1_chunk_2"
+    ],
+    "ground_truth_answer": "SwiGLU is a gated activation function combining Swish activation with a Gated Linear Unit: SwiGLU(x) = Swish(xW1) * xW2. It has been shown to improve Transformer performance over ReLU and GELU activations in the feed-forward layers, and is used in models like LLaMA and PaLM."
+  },
+  {
+    "query_id": "q066",
+    "query": "What is the GeLU activation function?",
+    "relevant_chunk_ids": [
+      "1606.08415v5_chunk_2",
+      "1606.08415v5_chunk_0"
+    ],
+    "ground_truth_answer": "GELU (Gaussian Error Linear Unit) is defined as x * Phi(x), where Phi is the Gaussian CDF. It smoothly gates the input based on its magnitude, allowing a probabilistic interpretation. GELU is used in BERT, GPT-2, and many Transformer variants as it empirically outperforms ReLU."
+  },
+  {
+    "query_id": "q067",
+    "query": "How does the FAISS library perform similarity search?",
+    "relevant_chunk_ids": [
+      "1702.08734v1_chunk_1",
+      "1702.08734v1_chunk_27"
+    ],
+    "ground_truth_answer": "FAISS (Facebook AI Similarity Search) provides efficient similarity search over dense vectors. It supports exact search (IndexFlat), product quantization (IndexPQ), and inverted file indexes (IndexIVF). IVF partitions vectors into Voronoi cells and searches only nearby cells at query time, enabling sub-linear search over billions of vectors."
+  },
+  {
+    "query_id": "q068",
+    "query": "What is the IVF (Inverted File) index in FAISS?",
+    "relevant_chunk_ids": [
+      "1702.08734v1_chunk_40",
+      "1702.08734v1_chunk_6"
+    ],
+    "ground_truth_answer": "IVF quantizes the vector space into nlist Voronoi cells using k-means clustering. Each vector is assigned to its nearest cell. At query time, only nprobe nearest cells are searched instead of the full dataset, providing approximate nearest neighbor search with controllable recall-speed tradeoff."
+  },
+  {
+    "query_id": "q069",
+    "query": "What is cosine similarity and how is it used in retrieval?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_10",
+      "2004.04906v2_chunk_17"
+    ],
+    "ground_truth_answer": "Cosine similarity measures the cosine of the angle between two vectors: cos(a,b) = dot(a,b) / (||a|| * ||b||). It ranges from -1 to 1, with 1 indicating identical direction. In retrieval, L2-normalized embeddings allow cosine similarity to be computed as a simple dot product, which FAISS IndexFlatIP optimizes."
+  },
+  {
+    "query_id": "q070",
+    "query": "What is the cross-encoder reranking approach?",
+    "relevant_chunk_ids": [
+      "1901.04085v1_chunk_0",
+      "1901.04085v1_chunk_1"
+    ],
+    "ground_truth_answer": "Cross-encoder reranking takes the (query, document) pair as a single input to a Transformer that attends jointly to both, outputting a relevance score. Unlike bi-encoders which encode query and document independently, cross-encoders model fine-grained interactions. They are more accurate but O(N) per query, so they are used to rerank a small candidate set from a fast first-stage retriever."
+  },
+  {
+    "query_id": "q071",
+    "query": "What is the bi-encoder vs cross-encoder tradeoff?",
+    "relevant_chunk_ids": [
+      "1901.04085v1_chunk_1",
+      "1901.04085v1_chunk_3"
+    ],
+    "ground_truth_answer": "Bi-encoders encode query and document independently, enabling precomputation of document embeddings and fast retrieval via ANN search. Cross-encoders process the (query, document) pair jointly, capturing token-level interactions but requiring inference for every candidate. The standard approach uses bi-encoder for fast top-k retrieval, then cross-encoder for accurate top-n reranking."
+  },
+  {
+    "query_id": "q072",
+    "query": "What is sentence-BERT (SBERT)?",
+    "relevant_chunk_ids": [
+      "1908.10084v1_chunk_13",
+      "1908.10084v1_chunk_1"
+    ],
+    "ground_truth_answer": "SBERT modifies BERT with siamese and triplet networks to derive semantically meaningful fixed-size sentence embeddings that can be compared using cosine similarity. Unlike using BERT's [CLS] token or mean pooling directly (which produce poor sentence representations), SBERT fine-tunes on NLI data to produce embeddings suitable for semantic similarity tasks."
+  },
+  {
+    "query_id": "q073",
+    "query": "What are the BGE (BAAI General Embedding) models?",
+    "relevant_chunk_ids": [
+      "2309.07597v4_chunk_35",
+      "2309.07597v4_chunk_10"
+    ],
+    "ground_truth_answer": "BGE models are text embedding models from BAAI trained with a multi-stage approach: unsupervised contrastive pretraining on large unlabeled corpora, followed by supervised fine-tuning on labeled retrieval datasets. They use an asymmetric instruction format where queries get an instruction prefix but documents do not. BGE-base produces 768-dimensional embeddings."
+  },
+  {
+    "query_id": "q074",
+    "query": "What is the Llama 2 model architecture?",
+    "relevant_chunk_ids": [
+      "2307.09288v2_chunk_6",
+      "2307.09288v2_chunk_15"
+    ],
+    "ground_truth_answer": "Llama 2 is a family of decoder-only Transformers (7B, 13B, 70B parameters) pretrained on 2 trillion tokens. It uses pre-norm with RMSNorm, SwiGLU activations, rotary position embeddings (RoPE), and grouped-query attention (for 70B). Llama 2-Chat variants are further fine-tuned with RLHF for dialogue."
+  },
+  {
+    "query_id": "q075",
+    "query": "What is grouped-query attention (GQA)?",
+    "relevant_chunk_ids": [
+      "2305.13245v3_chunk_10",
+      "2305.13245v3_chunk_3"
+    ],
+    "ground_truth_answer": "GQA is an interpolation between multi-head attention (MHA) and multi-query attention (MQA). It groups query heads and shares a single key-value head per group. This reduces the KV-cache size proportional to the number of groups while retaining most of the quality of full multi-head attention, enabling faster inference."
+  },
+  {
+    "query_id": "q076",
+    "query": "What is the Mistral 7B architecture?",
+    "relevant_chunk_ids": [
+      "2310.06825v1_chunk_3",
+      "2310.06825v1_chunk_8"
+    ],
+    "ground_truth_answer": "Mistral 7B is a 7.3B parameter decoder-only Transformer using sliding window attention (window size 4096), grouped-query attention (8 KV heads), SwiGLU activation, RoPE, and a 32K vocabulary. Sliding window attention limits each token to attend to only the nearest W tokens, reducing memory usage while maintaining long-range understanding through layer stacking."
+  },
+  {
+    "query_id": "q077",
+    "query": "What is the sliding window attention mechanism?",
+    "relevant_chunk_ids": [
+      "2310.06825v1_chunk_3",
+      "2310.06825v1_chunk_5"
+    ],
+    "ground_truth_answer": "Sliding window attention restricts each token to attend only to a fixed window of W neighboring tokens instead of the full sequence. Information propagates beyond the window through stacking: after L layers, the effective receptive field is L * W tokens. This reduces attention complexity from O(n^2) to O(n*W)."
+  },
+  {
+    "query_id": "q078",
+    "query": "What is the ROUGE metric for summarization evaluation?",
+    "relevant_chunk_ids": [
+      "1910.10683v4_chunk_98",
+      "1910.10683v4_chunk_16"
+    ],
+    "ground_truth_answer": "ROUGE (Recall-Oriented Understudy for Gisting Evaluation) measures n-gram overlap between generated summaries and reference summaries. ROUGE-1 measures unigram overlap, ROUGE-2 measures bigram overlap, and ROUGE-L measures longest common subsequence. Unlike BLEU which is precision-based, ROUGE focuses on recall."
+  },
+  {
+    "query_id": "q079",
+    "query": "What is the perplexity metric for language models?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_114",
+      "2005.14165v4_chunk_28"
+    ],
+    "ground_truth_answer": "Perplexity measures how well a language model predicts a held-out text corpus. It is defined as exp(-1/N * sum(log P(w_i|context))), the exponentiated average negative log-likelihood. Lower perplexity means better prediction. It represents the effective number of equally likely next tokens the model considers at each step."
+  },
+  {
+    "query_id": "q080",
+    "query": "What is the Transformer-XL architecture?",
+    "relevant_chunk_ids": [
+      "1901.02860v3_chunk_23",
+      "1901.02860v3_chunk_14"
+    ],
+    "ground_truth_answer": "Transformer-XL introduces segment-level recurrence by caching hidden states from the previous segment and using them as extended context in the current segment. It also introduces relative positional encodings to handle the reuse of cached states. This enables modeling dependencies beyond the fixed context window length."
+  },
+  {
+    "query_id": "q081",
+    "query": "What is the Longformer attention mechanism?",
+    "relevant_chunk_ids": [
+      "2004.05150v2_chunk_0",
+      "2004.05150v2_chunk_20"
+    ],
+    "ground_truth_answer": "Longformer combines local sliding window attention with task-specific global attention. Local attention restricts each token to attending within a fixed window, while selected tokens (e.g., [CLS] or question tokens) use global attention to attend to all positions. This scales linearly with sequence length, enabling processing of documents up to 4096+ tokens."
+  },
+  {
+    "query_id": "q082",
+    "query": "How does the Reformer reduce Transformer memory usage?",
+    "relevant_chunk_ids": [
+      "2001.04451v2_chunk_18",
+      "2001.04451v2_chunk_1"
+    ],
+    "ground_truth_answer": "Reformer uses locality-sensitive hashing (LSH) attention to reduce attention complexity from O(n^2) to O(n log n) by hashing queries and keys into buckets and only computing attention within buckets. It also uses reversible residual layers to avoid storing activations for backpropagation, dramatically reducing memory."
+  },
+  {
+    "query_id": "q083",
+    "query": "What is the DALL-E model?",
+    "relevant_chunk_ids": [
+      "2102.12092v1_chunk_5",
+      "2102.12092v1_chunk_4"
+    ],
+    "ground_truth_answer": "DALL-E is a 12-billion parameter Transformer that generates images from text descriptions. It encodes images as sequences of discrete tokens using a dVAE (discrete variational autoencoder), concatenates them with text tokens, and trains an autoregressive Transformer to model the joint distribution. It demonstrates zero-shot image generation from diverse text prompts."
+  },
+  {
+    "query_id": "q084",
+    "query": "What is the image tokenization approach in ViT?",
+    "relevant_chunk_ids": [
+      "2010.11929v2_chunk_11",
+      "2010.11929v2_chunk_5"
+    ],
+    "ground_truth_answer": "ViT divides an image into a grid of non-overlapping patches (typically 16x16 pixels), flattens each patch into a vector, and projects it through a linear layer to get patch embeddings. A learnable [CLS] token is prepended and 1D position embeddings are added. The resulting sequence is processed by a standard Transformer encoder."
+  },
+  {
+    "query_id": "q085",
+    "query": "What is the BERT fine-tuning procedure for downstream tasks?",
+    "relevant_chunk_ids": [
+      "1810.04805v2_chunk_8",
+      "1810.04805v2_chunk_40"
+    ],
+    "ground_truth_answer": "BERT fine-tuning adds a task-specific output layer on top of the pretrained model and trains all parameters end-to-end. For classification, the [CLS] token representation is fed to a linear classifier. For token-level tasks like NER, each token's representation is classified independently. Fine-tuning is fast (2-4 epochs) with small learning rates (2e-5 to 5e-5)."
+  },
+  {
+    "query_id": "q086",
+    "query": "What is the purpose of the [CLS] token in BERT?",
+    "relevant_chunk_ids": [
+      "1810.04805v2_chunk_10",
+      "1810.04805v2_chunk_50"
+    ],
+    "ground_truth_answer": "The [CLS] token is a special token prepended to every input sequence in BERT. Its final hidden state serves as an aggregate sequence representation for classification tasks. During pretraining, the [CLS] representation is used for next sentence prediction. During fine-tuning, it feeds into the task-specific classification head."
+  },
+  {
+    "query_id": "q087",
+    "query": "What is the nucleus (top-p) sampling strategy?",
+    "relevant_chunk_ids": [
+      "1904.09751v1_chunk_17",
+      "1904.09751v1_chunk_21"
+    ],
+    "ground_truth_answer": "Nucleus sampling selects from the smallest set of tokens whose cumulative probability exceeds a threshold p (e.g., p=0.9). Unlike top-k which uses a fixed number of candidates, top-p dynamically adjusts the candidate set based on the probability distribution shape. This avoids both the truncation artifacts of top-k and the incoherence of pure sampling."
+  },
+  {
+    "query_id": "q088",
+    "query": "What is the temperature parameter in text generation?",
+    "relevant_chunk_ids": [
+      "1904.09751v1_chunk_4",
+      "1904.09751v1_chunk_15"
+    ],
+    "ground_truth_answer": "Temperature scales the logits before softmax: P(w) = softmax(z/T). Temperature < 1 sharpens the distribution (more deterministic, favoring high-probability tokens). Temperature > 1 flattens it (more random, increasing diversity). Temperature = 1 is the unmodified distribution. It controls the exploration-exploitation tradeoff in generation."
+  },
+  {
+    "query_id": "q089",
+    "query": "What is the Mamba architecture?",
+    "relevant_chunk_ids": [
+      "2312.00752v2_chunk_61",
+      "2312.00752v2_chunk_60"
+    ],
+    "ground_truth_answer": "Mamba is a selective state space model (SSM) that provides an alternative to Transformer attention. It uses input-dependent (selective) state transitions, allowing the model to dynamically filter information based on content. Mamba achieves linear-time sequence processing (vs quadratic for attention) while matching Transformer quality on language modeling up to multi-billion parameter scale."
+  },
+  {
+    "query_id": "q090",
+    "query": "What is the state space model (SSM) approach to sequence modeling?",
+    "relevant_chunk_ids": [
+      "2111.00396v3_chunk_0",
+      "2312.00752v2_chunk_0"
+    ],
+    "ground_truth_answer": "State space models map input sequences to output sequences through a hidden state that evolves according to a linear ODE discretized for sequence data. The S4 model uses structured state matrices (HiPPO initialization) for long-range dependencies. SSMs can be computed as either a recurrence (for inference) or convolution (for training), giving O(n) or O(n log n) complexity."
+  },
+  {
+    "query_id": "q091",
+    "query": "What is speculative decoding for LLM inference?",
+    "relevant_chunk_ids": [
+      "2211.17192v2_chunk_0",
+      "2211.17192v2_chunk_3"
+    ],
+    "ground_truth_answer": "Speculative decoding uses a small draft model to generate multiple candidate tokens quickly, then verifies them in parallel using the large target model. Accepted tokens are kept and rejected tokens trigger resampling from the target model's distribution. This produces identical outputs to the target model while reducing wall-clock time by 2-3x."
+  },
+  {
+    "query_id": "q092",
+    "query": "What is quantization for LLM deployment?",
+    "relevant_chunk_ids": [
+      "2208.07339v2_chunk_29",
+      "2208.07339v2_chunk_8"
+    ],
+    "ground_truth_answer": "Quantization reduces model weight precision from float32/float16 to lower bit-widths (int8, int4) to decrease memory footprint and inference latency. Post-training quantization (PTQ) converts weights after training, while quantization-aware training (QAT) simulates quantization during training. Methods like GPTQ and AWQ achieve 4-bit quantization with minimal quality loss."
+  },
+  {
+    "query_id": "q093",
+    "query": "What is the prefix tuning approach for parameter-efficient fine-tuning?",
+    "relevant_chunk_ids": [
+      "2101.00190v1_chunk_31",
+      "2101.00190v1_chunk_30"
+    ],
+    "ground_truth_answer": "Prefix tuning prepends trainable continuous vectors (prefix tokens) to the key and value sequences of each Transformer layer while keeping all model parameters frozen. Only the prefix parameters are learned during fine-tuning, requiring 1000x fewer parameters than full fine-tuning. The prefix acts as a task-specific virtual context that steers the frozen model."
+  },
+  {
+    "query_id": "q094",
+    "query": "What is the difference between LoRA and full fine-tuning?",
+    "relevant_chunk_ids": [
+      "2106.09685v2_chunk_22",
+      "2106.09685v2_chunk_4"
+    ],
+    "ground_truth_answer": "Full fine-tuning updates all model parameters, requiring storage of a complete model copy per task. LoRA freezes the original weights and adds small trainable low-rank matrices to attention layers, reducing trainable parameters by 10,000x and storage by 3x. LoRA achieves comparable performance to full fine-tuning while enabling efficient multi-task deployment."
+  },
+  {
+    "query_id": "q095",
+    "query": "What is the contrastive loss function used in embedding models?",
+    "relevant_chunk_ids": [
+      "1908.10084v1_chunk_3",
+      "1908.10084v1_chunk_7"
+    ],
+    "ground_truth_answer": "Contrastive loss (InfoNCE) maximizes similarity between positive pairs (query, relevant document) and minimizes similarity between negative pairs. For a batch of N pairs, each positive pair has 2(N-1) negatives from other pairs in the batch (in-batch negatives). The loss is -log(exp(sim(q,d+)/\u03c4) / sum(exp(sim(q,d_i)/\u03c4))) where \u03c4 is a temperature parameter."
+  },
+  {
+    "query_id": "q096",
+    "query": "How does the beam search decoding algorithm work?",
+    "relevant_chunk_ids": [
+      "1904.09751v1_chunk_21",
+      "1904.09751v1_chunk_9"
+    ],
+    "ground_truth_answer": "Beam search maintains k (beam width) highest-scoring partial sequences at each decoding step. At each step, it expands each beam with all vocabulary tokens, scores the extensions, and keeps the top-k. This approximates the optimal sequence without exhaustive search. It tends to produce higher-likelihood but potentially less diverse outputs compared to sampling methods."
+  },
+  {
+    "query_id": "q097",
+    "query": "What is the concept of emergent abilities in large language models?",
+    "relevant_chunk_ids": [
+      "2206.07682v2_chunk_3",
+      "2206.07682v2_chunk_34"
+    ],
+    "ground_truth_answer": "Emergent abilities are capabilities that appear in large models but not in smaller ones \u2014 they are not present at smaller scales and seemingly appear suddenly above a threshold. Examples include multi-step arithmetic, code generation, and chain-of-thought reasoning. Whether these are truly emergent or artifacts of metric choice is debated."
+  },
+  {
+    "query_id": "q098",
+    "query": "What is constitutional AI (CAI)?",
+    "relevant_chunk_ids": [
+      "2212.08073v1_chunk_0",
+      "2212.08073v1_chunk_11"
+    ],
+    "ground_truth_answer": "Constitutional AI uses a set of principles (a constitution) to guide self-improvement. The model critiques and revises its own outputs based on constitutional principles, generating preference data without human labeling. A reward model is then trained on this AI-generated feedback. This reduces reliance on human feedback while improving harmlessness."
+  },
+  {
+    "query_id": "q099",
+    "query": "What is the Whisper speech recognition model?",
+    "relevant_chunk_ids": [
+      "2212.04356v1_chunk_54",
+      "2212.04356v1_chunk_92"
+    ],
+    "ground_truth_answer": "Whisper is an encoder-decoder Transformer trained on 680,000 hours of weakly supervised multilingual audio-text data from the web. It performs speech recognition, translation, and language identification. The weak supervision approach (training on noisy web data at scale) achieves robustness competitive with supervised models without requiring curated datasets."
+  },
+  {
+    "query_id": "q100",
+    "query": "What is the role of the softmax function in attention?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_12",
+      "1706.03762v1_chunk_11"
+    ],
+    "ground_truth_answer": "Softmax converts the raw attention scores (dot products of queries and keys) into a valid probability distribution that sums to 1. This normalization ensures that the weighted sum of values produces a convex combination of value vectors. The exponential function in softmax amplifies differences between scores, creating sharper attention patterns."
+  },
+  {
+    "query_id": "q101",
+    "query": "What is the PaLM language model?",
+    "relevant_chunk_ids": [
+      "2204.02311v5_chunk_0",
+      "2204.02311v5_chunk_66"
+    ],
+    "ground_truth_answer": "PaLM (Pathways Language Model) is a 540B parameter dense decoder-only Transformer trained on 780B tokens across 6144 TPU v4 chips. It uses SwiGLU activations, parallel attention/FFN layers, multi-query attention, and RoPE. PaLM demonstrates breakthrough performance on reasoning tasks and shows discontinuous improvements at scale."
+  },
+  {
+    "query_id": "q102",
+    "query": "What is the difference between pre-norm and post-norm in Transformers?",
+    "relevant_chunk_ids": [
+      "2002.04745v1_chunk_6",
+      "2002.04745v1_chunk_33"
+    ],
+    "ground_truth_answer": "Post-norm applies layer normalization after the residual addition: LayerNorm(x + Sublayer(x)). Pre-norm applies it before the sublayer: x + Sublayer(LayerNorm(x)). Pre-norm provides more stable gradients and easier training at scale, while post-norm can achieve slightly better final performance with careful hyperparameter tuning."
+  },
+  {
+    "query_id": "q103",
+    "query": "What is the Mixture of Experts load balancing problem?",
+    "relevant_chunk_ids": [
+      "2101.03961v3_chunk_11",
+      "2101.03961v3_chunk_56"
+    ],
+    "ground_truth_answer": "In MoE models, the gating network tends to route most tokens to a few popular experts, leaving others underutilized. This reduces effective model capacity and wastes compute. Load balancing losses add an auxiliary term that encourages uniform routing across experts, penalizing the product of the fraction of tokens routed to each expert and the average gate probability."
+  },
+  {
+    "query_id": "q104",
+    "query": "What is the difference between autoregressive and autoencoding language models?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_114",
+      "2005.14165v4_chunk_87"
+    ],
+    "ground_truth_answer": "Autoregressive models (GPT) predict each token left-to-right, conditioning on all previous tokens. Autoencoding models (BERT) mask random tokens and predict them from full bidirectional context. Autoregressive models naturally generate text but lack bidirectional context; autoencoding models capture rich bidirectional representations but are not directly suited for generation."
+  },
+  {
+    "query_id": "q105",
+    "query": "How does the Transformer encoder stack work?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_16",
+      "1706.03762v1_chunk_3"
+    ],
+    "ground_truth_answer": "The Transformer encoder consists of N identical layers (N=6 in the original paper). Each layer has two sub-layers: multi-head self-attention and a position-wise feed-forward network. Both sub-layers use residual connections and layer normalization. The encoder processes the full input sequence in parallel and produces contextualized representations."
+  },
+  {
+    "query_id": "q106",
+    "query": "How does the Transformer decoder generate output tokens?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_3",
+      "1706.03762v1_chunk_0"
+    ],
+    "ground_truth_answer": "The Transformer decoder generates tokens autoregressively, one at a time. Each decoder layer has three sub-layers: masked self-attention (preventing attention to future tokens), encoder-decoder cross-attention, and a feed-forward network. At each step, the decoder attends to previously generated tokens and the full encoder output to predict the next token."
+  },
+  {
+    "query_id": "q107",
+    "query": "What is the label smoothing regularization technique?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_19",
+      "1706.03762v1_chunk_21"
+    ],
+    "ground_truth_answer": "Label smoothing replaces the hard one-hot target distribution with a mixture: (1-epsilon)*one_hot + epsilon/K*uniform, where K is the number of classes and epsilon is typically 0.1. This prevents the model from becoming overconfident and improves generalization. The original Transformer uses label smoothing with epsilon=0.1."
+  },
+  {
+    "query_id": "q108",
+    "query": "What is the Chinchilla model and how does it compare to Gopher?",
+    "relevant_chunk_ids": [
+      "2203.15556v1_chunk_30",
+      "2203.15556v1_chunk_29"
+    ],
+    "ground_truth_answer": "Chinchilla is a 70B parameter model trained on 1.4 trillion tokens, following compute-optimal scaling laws. Despite having 4x fewer parameters than the 280B Gopher model, Chinchilla outperforms it on most benchmarks because Gopher was undertrained relative to its size. This demonstrated that training data quantity is as important as model size."
+  },
+  {
+    "query_id": "q109",
+    "query": "What is the GPT-4 model?",
+    "relevant_chunk_ids": [
+      "2303.08774v6_chunk_37",
+      "2303.08774v6_chunk_25"
+    ],
+    "ground_truth_answer": "GPT-4 is a large-scale multimodal Transformer model that accepts both image and text inputs and produces text outputs. It achieves human-level performance on various professional benchmarks including passing the bar exam. OpenAI did not disclose architecture details, training data size, or compute used."
+  },
+  {
+    "query_id": "q110",
+    "query": "What is the concept of scaling laws for neural language models?",
+    "relevant_chunk_ids": [
+      "2001.08361v1_chunk_0",
+      "2001.08361v1_chunk_16"
+    ],
+    "ground_truth_answer": "Scaling laws show that language model loss follows predictable power-law relationships with model size (N), dataset size (D), and compute (C). The loss decreases smoothly as L ~ N^(-0.076) and L ~ D^(-0.095). These relationships hold over many orders of magnitude and allow prediction of performance at larger scales."
+  },
+  {
+    "query_id": "q111",
+    "query": "What is the ALiBi positional encoding method?",
+    "relevant_chunk_ids": [
+      "2108.12409v2_chunk_9",
+      "2108.12409v2_chunk_6"
+    ],
+    "ground_truth_answer": "ALiBi (Attention with Linear Biases) adds a static linear bias to attention scores based on the distance between query and key positions, with different slopes for different heads. Unlike sinusoidal or learned position embeddings, ALiBi requires no learned parameters and enables length extrapolation \u2014 the model can handle longer sequences at inference than it saw during training."
+  },
+  {
+    "query_id": "q112",
+    "query": "What is the retrieval-augmented generation advantage over parametric-only models?",
+    "relevant_chunk_ids": [
+      "2005.11401v4_chunk_29",
+      "2005.11401v4_chunk_0"
+    ],
+    "ground_truth_answer": "RAG can access and cite specific source documents, update knowledge by changing the retrieval corpus without retraining, reduce hallucination by grounding answers in retrieved evidence, and handle long-tail knowledge that would require prohibitively large parametric models. It separates the knowledge storage (corpus) from the reasoning engine (LLM)."
+  },
+  {
+    "query_id": "q113",
+    "query": "What is the HNSW index for approximate nearest neighbor search?",
+    "relevant_chunk_ids": [
+      "1702.08734v1_chunk_46",
+      "1702.08734v1_chunk_4"
+    ],
+    "ground_truth_answer": "HNSW (Hierarchical Navigable Small World) builds a multi-layer graph where higher layers have fewer nodes and longer-range connections. Search begins at the top layer and greedily descends, using upper layers for coarse navigation and the bottom layer for precise search. HNSW offers better recall-speed tradeoffs than IVF for many workloads."
+  },
+  {
+    "query_id": "q114",
+    "query": "What is the product quantization technique in FAISS?",
+    "relevant_chunk_ids": [
+      "1702.08734v1_chunk_3",
+      "1702.08734v1_chunk_43"
+    ],
+    "ground_truth_answer": "Product quantization (PQ) compresses vectors by splitting each D-dimensional vector into M subvectors and quantizing each subvector independently to its nearest centroid from a learned codebook. Distances are computed using precomputed lookup tables. PQ can compress vectors by 10-100x while maintaining reasonable recall for approximate nearest neighbor search."
+  },
+  {
+    "query_id": "q115",
+    "query": "What is the Mean Reciprocal Rank (MRR) metric?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_18",
+      "2005.11401v4_chunk_25"
+    ],
+    "ground_truth_answer": "MRR is 1/rank of the first relevant result, averaged over all queries. If the first relevant document is at rank 3, the reciprocal rank is 1/3. MRR ranges from 0 to 1, with 1 meaning the relevant result is always ranked first. It emphasizes the position of the first relevant result rather than overall recall."
+  },
+  {
+    "query_id": "q116",
+    "query": "What is the Precision@K metric in information retrieval?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_18",
+      "2004.04906v2_chunk_17"
+    ],
+    "ground_truth_answer": "Precision@K is the fraction of the top-K retrieved documents that are relevant. If 4 out of 5 retrieved documents are relevant, P@5 = 0.8. It measures how many of the returned results are useful, penalizing systems that return irrelevant results in top positions."
+  },
+  {
+    "query_id": "q117",
+    "query": "What is the Recall@K metric in information retrieval?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_17",
+      "2004.04906v2_chunk_5"
+    ],
+    "ground_truth_answer": "Recall@K is the fraction of all relevant documents that appear in the top-K results. If there are 10 relevant documents total and 8 appear in the top-20 results, R@20 = 0.8. It measures coverage \u2014 how many relevant items the system finds. High recall is critical for RAG because missed relevant chunks cannot be recovered by the generator."
+  },
+  {
+    "query_id": "q118",
+    "query": "What is the faithfulness metric in RAGAS evaluation?",
+    "relevant_chunk_ids": [
+      "2309.15217v1_chunk_7",
+      "2309.15217v1_chunk_15"
+    ],
+    "ground_truth_answer": "Faithfulness in RAGAS measures whether claims in the generated answer are supported by the retrieved context. The LLM judge extracts individual claims from the answer and verifies each against the context. The score is the fraction of claims that can be attributed to the context, penalizing hallucinated or unsupported statements."
+  },
+  {
+    "query_id": "q119",
+    "query": "What is the answer relevancy metric in RAGAS?",
+    "relevant_chunk_ids": [
+      "2309.15217v1_chunk_12",
+      "2309.15217v1_chunk_13"
+    ],
+    "ground_truth_answer": "Answer relevancy in RAGAS measures whether the generated answer actually addresses the question. It generates multiple questions from the answer and computes cosine similarity between the original question and generated questions. High similarity means the answer is focused on the question rather than containing tangential information."
+  },
+  {
+    "query_id": "q120",
+    "query": "What is the context precision metric in retrieval evaluation?",
+    "relevant_chunk_ids": [
+      "2309.15217v1_chunk_14",
+      "2309.15217v1_chunk_0"
+    ],
+    "ground_truth_answer": "Context precision measures whether relevant chunks are ranked higher than irrelevant ones in the retrieved results. It uses a weighted precision calculation where relevant items appearing at higher ranks contribute more. This evaluates not just whether relevant chunks are retrieved, but whether the ranking puts them first."
+  },
+  {
+    "query_id": "q121",
+    "query": "What is the teacher forcing training technique?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_23",
+      "1706.03762v1_chunk_12"
+    ],
+    "ground_truth_answer": "Teacher forcing feeds the ground truth previous token as input to the decoder at each training step, rather than the model's own prediction. This stabilizes training by preventing error accumulation but creates an exposure bias: at inference, the model must condition on its own (potentially erroneous) predictions rather than ground truth."
+  },
+  {
+    "query_id": "q122",
+    "query": "What is the Sparse Transformer architecture?",
+    "relevant_chunk_ids": [
+      "1904.10509v1_chunk_25",
+      "1904.10509v1_chunk_11"
+    ],
+    "ground_truth_answer": "Sparse Transformer introduces sparse attention patterns that reduce the O(n^2) attention cost. It combines strided attention (attending to every k-th position) with local attention (attending to nearby positions). This factored attention pattern achieves O(n*sqrt(n)) complexity, enabling training on sequences of length 16,384+ while maintaining quality."
+  },
+  {
+    "query_id": "q123",
+    "query": "What is the difference between token-level and sentence-level embeddings?",
+    "relevant_chunk_ids": [
+      "1810.04805v2_chunk_5",
+      "1810.04805v2_chunk_10"
+    ],
+    "ground_truth_answer": "Token-level embeddings represent individual tokens in context (e.g., BERT hidden states). Sentence-level embeddings represent entire sentences as a single fixed-size vector suitable for similarity comparison. Deriving good sentence embeddings from token embeddings requires specialized training (e.g., SBERT), as naive approaches like averaging or using [CLS] produce suboptimal representations."
+  },
+  {
+    "query_id": "q124",
+    "query": "What is the self-instruct method for generating training data?",
+    "relevant_chunk_ids": [
+      "2212.10560v2_chunk_31",
+      "2212.10560v2_chunk_6"
+    ],
+    "ground_truth_answer": "Self-instruct uses a pretrained language model to generate instruction-following data. Starting from a small seed set of tasks, the model generates new instructions, inputs, and outputs. The generated data is filtered for quality and used to fine-tune the model. This bootstrapping approach reduces the need for expensive human annotation."
+  },
+  {
+    "query_id": "q125",
+    "query": "What is the Alpaca model?",
+    "relevant_chunk_ids": [
+      "2303.16199v1_chunk_39",
+      "2303.16199v1_chunk_2"
+    ],
+    "ground_truth_answer": "Alpaca is a fine-tuned version of LLaMA 7B trained on 52K instruction-following demonstrations generated by GPT-3.5 using the self-instruct method. Despite its small size and inexpensive training ($600), Alpaca demonstrated instruction-following capabilities comparable to GPT-3.5 on many tasks, sparking the open-source LLM movement."
+  },
+  {
+    "query_id": "q126",
+    "query": "How does the attention mechanism relate to information retrieval?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_17",
+      "2004.04906v2_chunk_5"
+    ],
+    "ground_truth_answer": "Attention can be viewed as a soft information retrieval mechanism: queries search over keys to find relevant information, and the retrieved values are aggregated by weighted sum. This parallels traditional IR where a query matches against document representations. Dense passage retrieval extends this analogy by using trained encoders to create query and document embeddings."
+  },
+  {
+    "query_id": "q127",
+    "query": "What is the multi-query attention (MQA) optimization?",
+    "relevant_chunk_ids": [
+      "2305.13245v3_chunk_10",
+      "2305.13245v3_chunk_0"
+    ],
+    "ground_truth_answer": "Multi-query attention shares a single key-value head across all query heads, dramatically reducing the KV-cache memory from H*D to D per layer (where H is the number of heads). This enables faster inference with larger batch sizes. The quality loss compared to standard multi-head attention is small, especially for larger models."
+  },
+  {
+    "query_id": "q128",
+    "query": "What is the RMSNorm normalization technique?",
+    "relevant_chunk_ids": [
+      "1910.07467v1_chunk_18",
+      "1910.07467v1_chunk_2"
+    ],
+    "ground_truth_answer": "RMSNorm (Root Mean Square Layer Normalization) normalizes by the root mean square of activations without centering (no mean subtraction). It is computationally simpler than LayerNorm while achieving comparable performance. RMSNorm(x) = x / RMS(x) * g, where g is a learned scale parameter. Used in LLaMA, Llama 2, and Mistral."
+  },
+  {
+    "query_id": "q129",
+    "query": "What is the concept of attention rollout for model interpretability?",
+    "relevant_chunk_ids": [
+      "1906.04341v1_chunk_22",
+      "1906.04341v1_chunk_21"
+    ],
+    "ground_truth_answer": "Attention rollout computes the effective attention from input to output across multiple layers by recursively multiplying attention matrices. Since each layer's attention adds to the residual, the effective attention accounts for the mixing of tokens across all layers. This provides a more accurate picture of which input tokens influenced each output than looking at single-layer attention."
+  },
+  {
+    "query_id": "q130",
+    "query": "What is the contrastive learning framework SimCLR?",
+    "relevant_chunk_ids": [
+      "2002.05709v3_chunk_0",
+      "2002.05709v3_chunk_3"
+    ],
+    "ground_truth_answer": "SimCLR learns visual representations by maximizing agreement between differently augmented views of the same image. Two augmented views of each image pass through a shared encoder and projection head. The NT-Xent contrastive loss pulls representations of the same image together and pushes different images apart. Large batch sizes and strong augmentations are key."
+  },
+  {
+    "query_id": "q131",
+    "query": "What is the RLHF reward model training process?",
+    "relevant_chunk_ids": [
+      "2203.02155v1_chunk_16",
+      "2203.02155v1_chunk_25"
+    ],
+    "ground_truth_answer": "The reward model is trained on human preference data: given a prompt, humans rank multiple model outputs from best to worst. The reward model learns to assign scalar scores that agree with human rankings. It is trained with a pairwise ranking loss: log(sigmoid(r(preferred) - r(rejected))). The resulting reward model serves as a proxy for human judgment during PPO training."
+  },
+  {
+    "query_id": "q132",
+    "query": "What is the PPO algorithm used in RLHF?",
+    "relevant_chunk_ids": [
+      "2203.02155v1_chunk_25",
+      "2203.02155v1_chunk_16"
+    ],
+    "ground_truth_answer": "Proximal Policy Optimization (PPO) is a policy gradient RL algorithm that constrains policy updates to a trust region using a clipped surrogate objective. In RLHF, the language model is the policy, generating text is the action, and the reward model provides rewards. A KL penalty against the original model prevents reward hacking and preserves language quality."
+  },
+  {
+    "query_id": "q133",
+    "query": "What is the RAG token generation vs RAG sequence generation approach?",
+    "relevant_chunk_ids": [
+      "2005.11401v4_chunk_10",
+      "2005.11401v4_chunk_22"
+    ],
+    "ground_truth_answer": "RAG-Token marginalizes over retrieved documents at each token generation step, potentially using different documents for different parts of the answer. RAG-Sequence uses the same retrieved document(s) for the entire output sequence. RAG-Token provides more flexibility for multi-fact answers, while RAG-Sequence is more consistent for single-topic responses."
+  },
+  {
+    "query_id": "q134",
+    "query": "What is the RETRO (Retrieval-Enhanced Transformer) architecture?",
+    "relevant_chunk_ids": [
+      "2112.04426v3_chunk_21",
+      "2112.04426v3_chunk_26"
+    ],
+    "ground_truth_answer": "RETRO augments a Transformer with a retrieval mechanism that fetches nearest-neighbor chunks from a large external database during both training and inference. Retrieved chunks are processed by a separate encoder and integrated via chunked cross-attention layers. A 7.5B RETRO model matches a 25x larger model's performance by leveraging a 2T token database."
+  },
+  {
+    "query_id": "q135",
+    "query": "What is the concept of hallucination in language models?",
+    "relevant_chunk_ids": [
+      "2203.02155v1_chunk_50",
+      "2203.02155v1_chunk_0"
+    ],
+    "ground_truth_answer": "Hallucination occurs when a language model generates statements that are not grounded in its input context or factually incorrect. In RAG systems, hallucination means the model generates information not supported by the retrieved passages. Grounded generation instructions ('answer only from context') and faithfulness evaluation metrics aim to detect and reduce hallucination."
+  },
+  {
+    "query_id": "q136",
+    "query": "What is the ColBERT late interaction retrieval model?",
+    "relevant_chunk_ids": [
+      "2004.12832v2_chunk_0",
+      "2004.12832v2_chunk_1"
+    ],
+    "ground_truth_answer": "ColBERT computes token-level embeddings for queries and documents independently, then uses late interaction: the relevance score is the sum of maximum cosine similarities between each query token and all document tokens (MaxSim). This captures fine-grained matching while preserving the efficiency of precomputed document representations."
+  },
+  {
+    "query_id": "q137",
+    "query": "What is the BM25 retrieval algorithm?",
+    "relevant_chunk_ids": [
+      "2004.12832v2_chunk_43",
+      "2004.04906v2_chunk_1"
+    ],
+    "ground_truth_answer": "BM25 (Best Matching 25) is a probabilistic sparse retrieval function that scores documents based on term frequency (TF), inverse document frequency (IDF), and document length normalization. It extends TF-IDF with saturation (diminishing returns for repeated terms) and length normalization parameters k1 and b. BM25 remains a strong baseline for many retrieval tasks."
+  },
+  {
+    "query_id": "q138",
+    "query": "What is the hybrid retrieval approach combining sparse and dense methods?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_1",
+      "2004.04906v2_chunk_0"
+    ],
+    "ground_truth_answer": "Hybrid retrieval combines sparse (BM25) and dense retrieval scores, typically via weighted linear combination or reciprocal rank fusion. BM25 excels at exact keyword matching while dense retrieval captures semantic similarity. The combination often outperforms either method alone, especially when queries mix specific terminology with conceptual questions."
+  },
+  {
+    "query_id": "q139",
+    "query": "What is the chunking strategy impact on RAG retrieval quality?",
+    "relevant_chunk_ids": [
+      "2005.11401v4_chunk_22",
+      "2005.11401v4_chunk_27"
+    ],
+    "ground_truth_answer": "Chunk size and strategy directly affect retrieval quality. Too-small chunks lose context needed for relevance matching. Too-large chunks dilute the relevant signal with irrelevant text and waste LLM context window. Sentence-aware chunking preserves coherence at boundaries, while semantic chunking groups topically related sentences for tighter topical focus."
+  },
+  {
+    "query_id": "q140",
+    "query": "What is the embedding dimension tradeoff in dense retrieval?",
+    "relevant_chunk_ids": [
+      "2309.07597v4_chunk_5",
+      "1908.10084v1_chunk_22"
+    ],
+    "ground_truth_answer": "Higher embedding dimensions capture more nuance in semantic similarity but increase storage, memory, and search costs. 768-dimensional embeddings (BERT-base, BGE-base) offer a good balance. Smaller dimensions (256, 384) can be competitive with Matryoshka representation learning that trains models to produce useful embeddings at multiple truncated dimensions."
+  },
+  {
+    "query_id": "q141",
+    "query": "How does the instruction tuning paradigm work?",
+    "relevant_chunk_ids": [
+      "2109.01652v5_chunk_21",
+      "2109.01652v5_chunk_18"
+    ],
+    "ground_truth_answer": "Instruction tuning fine-tunes a pretrained language model on a diverse collection of tasks described via natural language instructions. Unlike standard fine-tuning on one task, instruction tuning across many tasks improves zero-shot generalization to unseen tasks. The model learns to follow instructions rather than memorize specific task formats."
+  },
+  {
+    "query_id": "q142",
+    "query": "What is the FLAN model?",
+    "relevant_chunk_ids": [
+      "2109.01652v5_chunk_21",
+      "2109.01652v5_chunk_13"
+    ],
+    "ground_truth_answer": "FLAN (Fine-tuned Language Net) instruction-tunes a 137B parameter language model on over 60 NLP tasks described via natural language instructions. It significantly outperforms GPT-3 on zero-shot tasks and demonstrates that instruction tuning at scale enables strong generalization. FLAN-T5 and FLAN-PaLM extended this to other base models."
+  },
+  {
+    "query_id": "q143",
+    "query": "What is the concept of in-batch negatives for contrastive training?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_24",
+      "2004.04906v2_chunk_12"
+    ],
+    "ground_truth_answer": "In-batch negatives treat all non-matching pairs within a training batch as negative examples for contrastive learning. For a batch of B (query, document) pairs, each query has 1 positive and B-1 negatives. This is computationally efficient (no separate negative mining) and provides diverse negatives. Larger batch sizes give more negatives and better gradient estimates."
+  },
+  {
+    "query_id": "q144",
+    "query": "What is the hard negative mining technique in embedding training?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_24",
+      "2309.07597v4_chunk_5"
+    ],
+    "ground_truth_answer": "Hard negative mining selects negative examples that are close to the query in embedding space but not relevant \u2014 these are the most informative negatives for learning fine-grained distinctions. Methods include BM25 top-k negatives, cross-encoder mined negatives, or using the model's own retrievals. Hard negatives significantly improve embedding quality over random negatives."
+  },
+  {
+    "query_id": "q145",
+    "query": "What is the GPT-1 model and its significance?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_48",
+      "2005.14165v4_chunk_67"
+    ],
+    "ground_truth_answer": "GPT-1 (Generative Pre-Training) was one of the first demonstrations that unsupervised pretraining of a Transformer on a large text corpus followed by supervised fine-tuning could achieve strong performance across diverse NLP tasks. It used a 12-layer decoder-only Transformer with 117M parameters, establishing the pretrain-then-finetune paradigm."
+  },
+  {
+    "query_id": "q146",
+    "query": "What is the impact of training data quality on LLM performance?",
+    "relevant_chunk_ids": [
+      "2204.02311v5_chunk_105",
+      "2204.02311v5_chunk_70"
+    ],
+    "ground_truth_answer": "Training data quality significantly affects LLM performance. Deduplication removes redundant examples that waste compute and can cause memorization. Filtering for high-quality text (using perplexity filters, classifier scores) improves downstream performance. The C4, The Pile, and RedPajama datasets demonstrate different quality-filtering approaches with measurable impact on benchmarks."
+  },
+  {
+    "query_id": "q147",
+    "query": "What is model parallelism for training large language models?",
+    "relevant_chunk_ids": [
+      "2204.02311v5_chunk_133",
+      "2204.02311v5_chunk_5"
+    ],
+    "ground_truth_answer": "Model parallelism distributes a model's parameters across multiple GPUs/TPUs when the model is too large for a single device. Tensor parallelism splits individual layers across devices. Pipeline parallelism assigns different layers to different devices and processes micro-batches in pipeline fashion. These are complementary to data parallelism which replicates the full model."
+  },
+  {
+    "query_id": "q148",
+    "query": "What is the Elo rating system used for LLM evaluation?",
+    "relevant_chunk_ids": [
+      "2306.05685v4_chunk_0",
+      "2306.05685v4_chunk_1"
+    ],
+    "ground_truth_answer": "The Elo rating system, adapted from chess, rates LLMs through pairwise comparisons. Human evaluators choose the better response between two models for each prompt. Models that consistently win against higher-rated opponents gain more points. The Chatbot Arena leaderboard uses this approach, providing a crowd-sourced ranking that correlates well with human preferences."
+  },
+  {
+    "query_id": "q149",
+    "query": "What is the tool-use capability in large language models?",
+    "relevant_chunk_ids": [
+      "2302.04761v1_chunk_1",
+      "2302.04761v1_chunk_0"
+    ],
+    "ground_truth_answer": "Tool use enables LLMs to interact with external tools (search engines, calculators, APIs, code interpreters) by generating structured tool calls in their output. The model learns when to invoke a tool, what arguments to pass, and how to incorporate the result. Toolformer self-teaches tool use by generating and filtering tool-call annotations on training data."
+  },
+  {
+    "query_id": "q150",
+    "query": "What is the ReAct prompting framework?",
+    "relevant_chunk_ids": [
+      "2210.03629v3_chunk_34",
+      "2210.03629v3_chunk_3"
+    ],
+    "ground_truth_answer": "ReAct (Reasoning + Acting) interleaves chain-of-thought reasoning with external actions (e.g., search, lookup). The model generates thought-action-observation traces: it reasons about what to do, takes an action to gather information, observes the result, and continues reasoning. This grounds the model's reasoning in real information and reduces hallucination."
+  },
+  {
+    "query_id": "q151",
+    "query": "What is the semantic search approach to information retrieval?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_2",
+      "2004.04906v2_chunk_1"
+    ],
+    "ground_truth_answer": "Semantic search uses dense vector representations to find documents by meaning rather than keyword overlap. Queries and documents are encoded into a shared embedding space where semantic similarity corresponds to vector proximity. This captures paraphrases, synonyms, and conceptual matches that keyword-based methods miss."
+  },
+  {
+    "query_id": "q152",
+    "query": "What is the Transformer architecture's computational complexity?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_3",
+      "1706.03762v1_chunk_11"
+    ],
+    "ground_truth_answer": "Self-attention has O(n^2 * d) time complexity where n is sequence length and d is model dimension, due to the pairwise dot product between all positions. The feed-forward layer is O(n * d^2). For typical Transformer configurations where d > n, attention is the bottleneck only for very long sequences. Memory complexity for attention is O(n^2) for storing the attention matrix."
+  },
+  {
+    "query_id": "q153",
+    "query": "What is the difference between L2 distance and cosine similarity?",
+    "relevant_chunk_ids": [
+      "2309.07597v4_chunk_19",
+      "1702.08734v1_chunk_6"
+    ],
+    "ground_truth_answer": "L2 (Euclidean) distance measures the straight-line distance between vectors; cosine similarity measures the angle between them. For L2-normalized vectors (unit vectors), L2^2(a,b) = 2 - 2*cos(a,b), so the ranking is equivalent. Cosine similarity is preferred for text embeddings because it is invariant to vector magnitude, focusing on directional similarity."
+  },
+  {
+    "query_id": "q154",
+    "query": "What is the Sentence Transformers library?",
+    "relevant_chunk_ids": [
+      "1908.10084v1_chunk_4",
+      "1908.10084v1_chunk_0"
+    ],
+    "ground_truth_answer": "Sentence Transformers is a Python library that provides easy-to-use interfaces for computing sentence, text, and image embeddings. It wraps models trained for semantic textual similarity, including SBERT, BGE, E5, and cross-encoder models. It supports efficient batch encoding, normalization, and integrates with FAISS for similarity search."
+  },
+  {
+    "query_id": "q155",
+    "query": "What is the concept of attention as a retrieval mechanism?",
+    "relevant_chunk_ids": [
+      "1706.03762v1_chunk_12",
+      "1706.03762v1_chunk_7"
+    ],
+    "ground_truth_answer": "Attention can be interpreted as a differentiable dictionary lookup: queries retrieve values by matching against keys. The softmax over key-query dot products produces a soft addressing scheme. This view connects attention to memory networks and content-addressable memory, where the attention weights determine how much of each stored value to retrieve."
+  },
+  {
+    "query_id": "q156",
+    "query": "What is the difference between greedy decoding and sampling?",
+    "relevant_chunk_ids": [
+      "1904.09751v1_chunk_21",
+      "1904.09751v1_chunk_2"
+    ],
+    "ground_truth_answer": "Greedy decoding always selects the highest-probability token at each step, producing deterministic but often repetitive and bland text. Sampling randomly draws from the probability distribution, producing more diverse but potentially incoherent text. Top-k and top-p (nucleus) sampling balance between these extremes by restricting the sampling pool."
+  },
+  {
+    "query_id": "q157",
+    "query": "What is the concept of context window in language models?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_87",
+      "2005.14165v4_chunk_114"
+    ],
+    "ground_truth_answer": "The context window is the maximum number of tokens a language model can process in a single forward pass. GPT-3 has a 2048-token window, GPT-4 supports 8K/32K/128K. Beyond this limit, the model cannot attend to earlier tokens. Techniques like Transformer-XL, ALiBi, and RoPE NTK scaling aim to extend effective context length."
+  },
+  {
+    "query_id": "q158",
+    "query": "What is the impact of chunk overlap on retrieval quality?",
+    "relevant_chunk_ids": [
+      "2005.11401v4_chunk_27",
+      "2309.07597v4_chunk_40"
+    ],
+    "ground_truth_answer": "Chunk overlap repeats text between adjacent chunks so that information spanning a chunk boundary is fully captured in at least one chunk. Typical overlap is 10-20% of chunk size. Too little overlap risks splitting relevant passages across chunks where neither alone is sufficient for retrieval. Too much overlap wastes index space and can dilute retrieval precision."
+  },
+  {
+    "query_id": "q159",
+    "query": "What is the weight tying technique in language models?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_114",
+      "2005.14165v4_chunk_110"
+    ],
+    "ground_truth_answer": "Weight tying shares the embedding matrix between the input embedding layer and the output projection (pre-softmax) layer. Since both layers map between token IDs and vector space, sharing weights reduces parameter count significantly (vocabulary_size * dim parameters saved) and often improves performance by providing a better-calibrated output distribution."
+  },
+  {
+    "query_id": "q160",
+    "query": "What is the concept of data contamination in LLM evaluation?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_3",
+      "2303.08774v6_chunk_8"
+    ],
+    "ground_truth_answer": "Data contamination occurs when test set data appears in the LLM's training corpus, leading to artificially inflated benchmark scores. Since LLMs are trained on massive web scrapes, benchmark datasets may have been inadvertently included. Detecting contamination requires n-gram overlap analysis between training data and evaluation sets."
+  },
+  {
+    "query_id": "q161",
+    "query": "What is the QLoRA technique?",
+    "relevant_chunk_ids": [
+      "2305.14314v1_chunk_0",
+      "2305.14314v1_chunk_13"
+    ],
+    "ground_truth_answer": "QLoRA combines 4-bit quantization of the base model with LoRA adapters for fine-tuning. It introduces 4-bit NormalFloat (NF4) quantization, double quantization (quantizing the quantization constants), and paged optimizers to manage memory spikes. This enables fine-tuning a 65B parameter model on a single 48GB GPU while matching 16-bit full fine-tuning performance."
+  },
+  {
+    "query_id": "q162",
+    "query": "What is the concept of embedding normalization for retrieval?",
+    "relevant_chunk_ids": [
+      "2309.07597v4_chunk_31",
+      "2309.07597v4_chunk_7"
+    ],
+    "ground_truth_answer": "L2 normalization projects embeddings onto the unit hypersphere, making cosine similarity equivalent to dot product. This is critical for FAISS IndexFlatIP and ensures that similarity scores are bounded in [-1, 1]. Without normalization, embedding magnitude conflates with direction, and vectors with larger norms dominate similarity rankings regardless of semantic relevance."
+  },
+  {
+    "query_id": "q163",
+    "query": "What is the dense retrieval training with knowledge distillation approach?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_17",
+      "2004.04906v2_chunk_29"
+    ],
+    "ground_truth_answer": "Dense retrievers can be trained with knowledge distillation from cross-encoders: the cross-encoder scores (query, passage) pairs, and the bi-encoder is trained to reproduce these scores. This transfers the cross-encoder's fine-grained relevance judgments into the bi-encoder's independently-computed representations, improving retrieval quality while maintaining fast inference."
+  },
+  {
+    "query_id": "q164",
+    "query": "What is the key-value memory interpretation of Transformer feed-forward layers?",
+    "relevant_chunk_ids": [
+      "2012.14913v2_chunk_0",
+      "2012.14913v2_chunk_2"
+    ],
+    "ground_truth_answer": "The feed-forward layer can be interpreted as a key-value memory: the first linear layer's rows are keys, and the second layer's columns are values. When an input activates certain keys (via ReLU gating), the corresponding values are retrieved and composed. This view explains how factual knowledge is stored in specific feed-forward neurons."
+  },
+  {
+    "query_id": "q165",
+    "query": "What is the difference between absolute and relative positional encodings?",
+    "relevant_chunk_ids": [
+      "2104.09864v5_chunk_4",
+      "2104.09864v5_chunk_10"
+    ],
+    "ground_truth_answer": "Absolute positional encodings (sinusoidal, learned) assign a unique embedding to each position. Relative encodings (RoPE, ALiBi, T5 bias) encode the distance between positions rather than absolute location. Relative encodings generalize better to unseen sequence lengths because they only need to model pairwise distances, not fixed positions."
+  },
+  {
+    "query_id": "q166",
+    "query": "What is the MMLU benchmark?",
+    "relevant_chunk_ids": [
+      "2009.03300v3_chunk_17",
+      "2009.03300v3_chunk_4"
+    ],
+    "ground_truth_answer": "MMLU (Massive Multitask Language Understanding) is a benchmark of 57 academic subjects spanning STEM, humanities, social sciences, and professional fields with 15,908 multiple-choice questions. It tests knowledge and reasoning across diverse domains from elementary to professional level, serving as a standard measure of LLM world knowledge."
+  },
+  {
+    "query_id": "q167",
+    "query": "What is the concept of catastrophic forgetting in fine-tuning?",
+    "relevant_chunk_ids": [
+      "2106.09685v2_chunk_16",
+      "2106.09685v2_chunk_3"
+    ],
+    "ground_truth_answer": "Catastrophic forgetting occurs when fine-tuning on a specific task causes the model to lose previously learned general capabilities. The model's weights shift to optimize for the new objective, overwriting knowledge encoded during pretraining. Regularization techniques like LoRA, elastic weight consolidation, and KL penalty in RLHF mitigate this."
+  },
+  {
+    "query_id": "q168",
+    "query": "What is the Mixtral model architecture?",
+    "relevant_chunk_ids": [
+      "2401.04088v1_chunk_1",
+      "2401.04088v1_chunk_0"
+    ],
+    "ground_truth_answer": "Mixtral 8x7B is a Sparse Mixture of Experts model that replaces each Transformer FFN layer with 8 expert FFN layers and a router that selects 2 experts per token. With 46.7B total parameters but only 12.9B active per token, it matches or outperforms Llama 2 70B while using 6x less compute per inference step."
+  },
+  {
+    "query_id": "q169",
+    "query": "What is the concept of token efficiency in language model training?",
+    "relevant_chunk_ids": [
+      "2203.15556v1_chunk_0",
+      "2203.15556v1_chunk_9"
+    ],
+    "ground_truth_answer": "Token efficiency measures how many training tokens are needed to achieve a given performance level. Chinchilla scaling laws showed that many models are trained on too few tokens relative to their size. Doubling training data while halving model size often yields better performance per compute dollar. Architecture choices (e.g., MoE) and training objectives (e.g., ELECTRA) can also improve token efficiency."
+  },
+  {
+    "query_id": "q170",
+    "query": "What is the GQA inference speedup mechanism?",
+    "relevant_chunk_ids": [
+      "2305.13245v3_chunk_8",
+      "2305.13245v3_chunk_9"
+    ],
+    "ground_truth_answer": "GQA speeds up inference by reducing the KV-cache memory bandwidth bottleneck. With fewer KV heads to load from memory, each decoding step transfers less data between HBM and compute units. For memory-bandwidth-bound autoregressive inference, this translates directly to proportional speedups without significantly degrading quality."
+  },
+  {
+    "query_id": "q171",
+    "query": "What is the concept of the attention sink in long-context models?",
+    "relevant_chunk_ids": [
+      "2309.17453v3_chunk_6",
+      "2309.17453v3_chunk_20"
+    ],
+    "ground_truth_answer": "Attention sinks are the initial tokens in a sequence that receive disproportionately high attention regardless of their semantic content. Models trained with causal attention consistently allocate attention mass to the first token. StreamingLLM exploits this by keeping a few initial sink tokens plus a sliding window of recent tokens, enabling infinite-length generation."
+  },
+  {
+    "query_id": "q172",
+    "query": "What is the concept of prompt engineering?",
+    "relevant_chunk_ids": [
+      "2201.11903v6_chunk_27",
+      "2201.11903v6_chunk_0"
+    ],
+    "ground_truth_answer": "Prompt engineering is the practice of designing input prompts to elicit desired behavior from language models without updating weights. Techniques include few-shot examples, chain-of-thought reasoning, role assignment, output format specification, and structured templates. Effective prompting can significantly improve model performance on specific tasks without fine-tuning."
+  },
+  {
+    "query_id": "q173",
+    "query": "How does the tree-of-thought reasoning approach work?",
+    "relevant_chunk_ids": [
+      "2305.10601v2_chunk_0",
+      "2305.10601v2_chunk_11"
+    ],
+    "ground_truth_answer": "Tree of Thoughts (ToT) extends chain-of-thought by exploring multiple reasoning paths as a tree. At each step, the model generates several possible next thoughts, evaluates their promise using a value function (LLM-based), and uses search algorithms (BFS, DFS) to navigate the tree. This enables deliberate exploration and backtracking for complex reasoning tasks."
+  },
+  {
+    "query_id": "q174",
+    "query": "What is the concept of memorization in large language models?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_114",
+      "2005.14165v4_chunk_87"
+    ],
+    "ground_truth_answer": "LLMs can memorize and reproduce verbatim sequences from their training data, especially rare or distinctive passages. Memorization increases with model size and data repetition. This raises privacy and copyright concerns. Deduplication, differential privacy, and training data extraction attacks are active research areas for understanding and mitigating memorization."
+  },
+  {
+    "query_id": "q175",
+    "query": "What is the concept of knowledge graphs and their relation to LLMs?",
+    "relevant_chunk_ids": [
+      "2306.05685v4_chunk_1",
+      "2005.11401v4_chunk_5"
+    ],
+    "ground_truth_answer": "Knowledge graphs store structured factual knowledge as entity-relation-entity triples. LLMs store knowledge implicitly in their parameters, making it hard to update or verify. RAG and knowledge-grounded generation bridge these by retrieving structured or semi-structured knowledge to supplement LLM reasoning, combining the flexibility of LLMs with the precision of KGs."
+  },
+  {
+    "query_id": "q176",
+    "query": "What is the token-free language model approach?",
+    "relevant_chunk_ids": [
+      "2112.10508v2_chunk_2",
+      "2112.10508v2_chunk_3"
+    ],
+    "ground_truth_answer": "Token-free models like ByT5 operate directly on raw bytes (UTF-8) instead of subword tokens, eliminating the need for a tokenizer. This removes tokenization artifacts, handles any language or script, and enables processing of non-text data. The tradeoff is longer sequences (characters vs. tokens) requiring more compute, partially offset by simpler per-step processing."
+  },
+  {
+    "query_id": "q177",
+    "query": "What is the impact of sequence length on Transformer training?",
+    "relevant_chunk_ids": [
+      "2205.14135v2_chunk_1",
+      "2205.14135v2_chunk_24"
+    ],
+    "ground_truth_answer": "Longer sequences increase memory quadratically (O(n^2) for attention) and reduce training throughput. However, longer contexts improve the model's ability to capture long-range dependencies. Efficient attention mechanisms (FlashAttention, linear attention) and gradient checkpointing trade compute for memory, enabling training on longer sequences within fixed GPU memory."
+  },
+  {
+    "query_id": "q178",
+    "query": "What is the concept of transfer learning in NLP?",
+    "relevant_chunk_ids": [
+      "1910.10683v4_chunk_1",
+      "1910.10683v4_chunk_4"
+    ],
+    "ground_truth_answer": "Transfer learning in NLP pretrains a model on a large unlabeled corpus to learn general language representations, then fine-tunes on a smaller labeled dataset for specific tasks. BERT and GPT popularized this paradigm, showing that pretrained representations transfer across diverse tasks. This dramatically reduces the labeled data needed for individual tasks."
+  },
+  {
+    "query_id": "q179",
+    "query": "What is the Phi model series from Microsoft?",
+    "relevant_chunk_ids": [
+      "2309.05463v2_chunk_2",
+      "2309.05463v2_chunk_3"
+    ],
+    "ground_truth_answer": "The Phi series demonstrates that small language models trained on carefully curated, high-quality 'textbook-quality' data can match or exceed much larger models. Phi-1 (1.3B) excels at code generation, and Phi-2 (2.7B) matches models 25x its size on reasoning benchmarks. This challenges the assumption that scale alone drives capability."
+  },
+  {
+    "query_id": "q180",
+    "query": "What is the multi-modal Transformer architecture?",
+    "relevant_chunk_ids": [
+      "2010.11929v2_chunk_2",
+      "2010.11929v2_chunk_5"
+    ],
+    "ground_truth_answer": "Multi-modal Transformers process inputs from multiple modalities (text, images, audio) using a shared Transformer backbone. Different modalities are tokenized into sequences (text tokens, image patches, audio spectrograms) and either processed separately with cross-attention or concatenated into a single sequence. This enables cross-modal understanding and generation."
+  },
+  {
+    "query_id": "q181",
+    "query": "What is the concept of the embedding space topology in retrieval?",
+    "relevant_chunk_ids": [
+      "2309.07597v4_chunk_7",
+      "2309.07597v4_chunk_31"
+    ],
+    "ground_truth_answer": "In the embedding space, semantically similar texts cluster together and dissimilar texts are separated. The quality of this topology determines retrieval performance. Training with contrastive loss shapes the space so that queries are near their relevant documents. Anisotropy (embeddings clustering in a narrow cone) degrades search quality and can be mitigated by normalization and whitening."
+  },
+  {
+    "query_id": "q182",
+    "query": "What is the FAISS flat index search complexity?",
+    "relevant_chunk_ids": [
+      "1702.08734v1_chunk_4",
+      "1702.08734v1_chunk_22"
+    ],
+    "ground_truth_answer": "FAISS IndexFlat performs exact brute-force search with O(N*D) time complexity per query, where N is the number of vectors and D is the dimension. It compares the query against every vector in the index. This guarantees perfect recall but becomes slow for large N. For N < 10K it is fast enough for most applications."
+  },
+  {
+    "query_id": "q183",
+    "query": "What is the GPT-3 training dataset?",
+    "relevant_chunk_ids": [
+      "2005.14165v4_chunk_19",
+      "2005.14165v4_chunk_1"
+    ],
+    "ground_truth_answer": "GPT-3 was trained on a mix of filtered Common Crawl (410B tokens, 60% weight), WebText2 (19B tokens, 22%), Books1 (12B), Books2 (55B), and Wikipedia (3B). The dataset was deduplicated and quality-filtered. Higher-quality sources were upsampled relative to their size to improve overall data quality."
+  },
+  {
+    "query_id": "q184",
+    "query": "What is the concept of attention sparsity?",
+    "relevant_chunk_ids": [
+      "1904.10509v1_chunk_28",
+      "1904.10509v1_chunk_5"
+    ],
+    "ground_truth_answer": "In practice, attention distributions are often sparse \u2014 most attention weight concentrates on a few tokens. Sparse Transformers exploit this by restricting attention to predefined patterns (local + strided). Learned sparsity allows the model to dynamically select which positions to attend to. Both approaches reduce O(n^2) to sub-quadratic complexity."
+  },
+  {
+    "query_id": "q185",
+    "query": "What is the concept of model merging for LLMs?",
+    "relevant_chunk_ids": [
+      "2306.01708v2_chunk_5",
+      "2306.01708v2_chunk_8"
+    ],
+    "ground_truth_answer": "Model merging combines weights from multiple fine-tuned models without additional training. Methods include linear averaging, TIES-merging (trimming small differences, resolving sign conflicts), and DARE (pruning then rescaling). This enables combining capabilities from models fine-tuned on different tasks into a single model, often performing better than individual models."
+  },
+  {
+    "query_id": "q186",
+    "query": "What is the concept of the curse of dimensionality in nearest neighbor search?",
+    "relevant_chunk_ids": [
+      "1702.08734v1_chunk_46",
+      "1702.08734v1_chunk_4"
+    ],
+    "ground_truth_answer": "In very high dimensions, the distance between the nearest and farthest neighbors converges, making all points appear equidistant. This makes exact nearest neighbor search lose discriminative power. Practical embedding dimensions (768) are high but structured enough by training that meaningful nearest neighbors exist. Dimensionality reduction and ANN methods mitigate this."
+  },
+  {
+    "query_id": "q187",
+    "query": "What is the concept of the RAG pipeline evaluation strategy?",
+    "relevant_chunk_ids": [
+      "2005.11401v4_chunk_22",
+      "2309.15217v1_chunk_4"
+    ],
+    "ground_truth_answer": "RAG evaluation should assess retrieval and generation separately. Retrieval is evaluated first (Precision@K, Recall@K, MRR) on labeled query-chunk pairs. Generation is evaluated for faithfulness (grounded in context), relevancy (answers the question), and factual accuracy. This separation identifies whether failures originate in retrieval or generation."
+  },
+  {
+    "query_id": "q188",
+    "query": "What is the concept of the retrieval-generation feedback loop?",
+    "relevant_chunk_ids": [
+      "2005.11401v4_chunk_29",
+      "2005.11401v4_chunk_0"
+    ],
+    "ground_truth_answer": "In advanced RAG systems, the generation output can inform subsequent retrieval rounds. If the initial answer is uncertain, the model can generate follow-up queries to retrieve additional evidence. This iterative retrieval-generation loop (used in systems like Self-RAG) improves answer quality by allowing the system to seek missing information."
+  },
+  {
+    "query_id": "q189",
+    "query": "What is the concept of the embedding cache for RAG pipelines?",
+    "relevant_chunk_ids": [
+      "2005.11401v4_chunk_10",
+      "2309.07597v4_chunk_7"
+    ],
+    "ground_truth_answer": "Embedding caching stores precomputed document embeddings on disk (e.g., as numpy arrays) to avoid recomputing them on every pipeline run. A hash of the corpus text invalidates the cache when documents change. This is critical for development iteration speed \u2014 embedding a large corpus can take hours, but loading from cache takes seconds."
+  },
+  {
+    "query_id": "q190",
+    "query": "What is the SentencePiece tokenization method?",
+    "relevant_chunk_ids": [
+      "1808.06226v1_chunk_0",
+      "1808.06226v1_chunk_3"
+    ],
+    "ground_truth_answer": "SentencePiece is a language-independent subword tokenizer that treats the input as a raw byte stream without pre-tokenization (no word boundaries assumed). It supports BPE and unigram language model algorithms. Unlike WordPiece which requires pre-tokenized words, SentencePiece can handle any language including those without explicit spaces (Chinese, Japanese)."
+  },
+  {
+    "query_id": "q191",
+    "query": "What is the impact of batch size on contrastive learning for embeddings?",
+    "relevant_chunk_ids": [
+      "2002.05709v3_chunk_27",
+      "2002.05709v3_chunk_0"
+    ],
+    "ground_truth_answer": "Larger batch sizes provide more in-batch negatives, giving richer contrastive signal and better gradient estimates. SimCLR showed dramatic improvements from batch size 256 to 8192. For embedding models, larger batches mean each query is contrasted against more diverse negatives, improving the model's ability to distinguish fine-grained semantic differences."
+  },
+  {
+    "query_id": "q192",
+    "query": "What is the concept of synthetic data generation for training?",
+    "relevant_chunk_ids": [
+      "2212.10560v2_chunk_6",
+      "2212.10560v2_chunk_28"
+    ],
+    "ground_truth_answer": "Synthetic data generation uses one model to create training data for another. GPT-4 or GPT-3.5 can generate instruction-response pairs, question-answer pairs for retrieval training, or evaluation datasets. While cost-effective, synthetic data may introduce biases from the generator model and lacks the diversity of human-generated data."
+  },
+  {
+    "query_id": "q193",
+    "query": "What is the concept of the RAG chunking-retrieval alignment problem?",
+    "relevant_chunk_ids": [
+      "2005.11401v4_chunk_27",
+      "2005.11401v4_chunk_25"
+    ],
+    "ground_truth_answer": "The chunking-retrieval alignment problem occurs when the unit of text indexed for retrieval does not match the information unit needed to answer a query. If a fact spans two chunks, neither chunk alone may be relevant enough to retrieve. Solutions include overlapping chunks, hierarchical retrieval (retrieve parent documents of matching chunks), and query expansion."
+  },
+  {
+    "query_id": "q194",
+    "query": "What is the concept of the warm-start in FAISS IVF training?",
+    "relevant_chunk_ids": [
+      "1702.08734v1_chunk_6",
+      "1702.08734v1_chunk_40"
+    ],
+    "ground_truth_answer": "FAISS IVF requires a training step (k-means clustering) on representative vectors before adding data. This training establishes the Voronoi cells. A warm-start trains on a subset of vectors, adds all vectors, then optionally refines. For dynamic corpora, the initial centroids may become stale, requiring periodic retraining as the distribution shifts."
+  },
+  {
+    "query_id": "q195",
+    "query": "What is the Multi-Vector retrieval approach?",
+    "relevant_chunk_ids": [
+      "2004.12832v2_chunk_25",
+      "2004.12832v2_chunk_22"
+    ],
+    "ground_truth_answer": "Multi-vector retrieval represents each document as multiple vectors (one per token or per segment) rather than a single embedding. At query time, fine-grained matching between query and document token embeddings captures nuanced relevance. ColBERT is the primary example, using MaxSim over token-level embeddings. This bridges the gap between single-vector bi-encoders and cross-encoders."
+  },
+  {
+    "query_id": "q196",
+    "query": "What is the LLaMA model and its significance for open-source AI?",
+    "relevant_chunk_ids": [
+      "2302.13971v1_chunk_0",
+      "2302.13971v1_chunk_21"
+    ],
+    "ground_truth_answer": "LLaMA is a family of open foundation models (7B to 65B parameters) from Meta trained on publicly available data. LLaMA 13B outperforms GPT-3 (175B) on most benchmarks. Its open release catalyzed the open-source LLM ecosystem, enabling derivative models (Alpaca, Vicuna), efficient fine-tuning research, and democratizing access to capable language models."
+  },
+  {
+    "query_id": "q197",
+    "query": "What is the concept of the context window limitation in RAG?",
+    "relevant_chunk_ids": [
+      "2005.11401v4_chunk_22",
+      "2005.11401v4_chunk_6"
+    ],
+    "ground_truth_answer": "The LLM's context window limits how many retrieved chunks can be included in the prompt. If the window is 4096 tokens and each chunk is 400 tokens, at most ~8 chunks plus the query and instructions fit. This motivates accurate retrieval and reranking \u2014 the top-5 chunks must contain the answer because there is no room for low-precision bulk retrieval."
+  },
+  {
+    "query_id": "q198",
+    "query": "What is the concept of document-level vs passage-level retrieval?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_17",
+      "2005.11401v4_chunk_29"
+    ],
+    "ground_truth_answer": "Document-level retrieval returns entire documents, which may be thousands of tokens and contain only a small relevant section. Passage-level retrieval returns smaller chunks (100-500 tokens) that are more likely to be densely relevant. RAG pipelines typically use passage-level retrieval because chunks fit in the LLM context window and provide more focused evidence."
+  },
+  {
+    "query_id": "q199",
+    "query": "What is the concept of reciprocal rank fusion for combining retrievers?",
+    "relevant_chunk_ids": [
+      "2004.04906v2_chunk_18",
+      "2004.12832v2_chunk_26"
+    ],
+    "ground_truth_answer": "Reciprocal Rank Fusion (RRF) combines ranked lists from multiple retrievers by scoring each document as sum(1/(k + rank_i)) where rank_i is the document's rank in each list and k is a constant (typically 60). RRF is simple, requires no tuning, and robustly combines heterogeneous retrieval methods (e.g., BM25 + dense retriever)."
+  },
+  {
+    "query_id": "q200",
+    "query": "What is the concept of source attribution in RAG systems?",
+    "relevant_chunk_ids": [
+      "2005.11401v4_chunk_24",
+      "2005.11401v4_chunk_20"
+    ],
+    "ground_truth_answer": "Source attribution requires the RAG system to cite which retrieved passages support each claim in the generated answer. This enables users to verify answers against original sources, building trust and enabling fact-checking. Implementation typically involves instructing the LLM to cite source titles or chunk IDs inline, then validating that cited sources actually contain the claimed information."
   }
 ]

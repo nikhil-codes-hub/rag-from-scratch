@@ -16,7 +16,11 @@ Usage::
     print(answer.answer)
 """
 
+from dotenv import load_dotenv
+load_dotenv()
+
 import logging
+import pickle
 from pathlib import Path
 from typing import Optional
 
@@ -69,6 +73,8 @@ class RAGPipeline:
         self,
         arxiv_ids: Optional[list[str]] = None,
         max_results: Optional[int] = None,
+        local: bool = False,
+        pdf_dir: Optional[str] = None,
     ) -> None:
         """
         Load, chunk, embed, and index documents.
@@ -77,9 +83,13 @@ class RAGPipeline:
             arxiv_ids:   optional list of specific paper IDs to load.
                          If None, loads from arXiv per config categories.
             max_results: override config max_results.
+            local:       if True, load PDFs from disk instead of arXiv API.
+            pdf_dir:     directory containing local PDFs (default: config data_dir).
         """
         # 1. Load documents
-        if arxiv_ids:
+        if local:
+            docs = self.loader.load_local(pdf_dir=pdf_dir)
+        elif arxiv_ids:
             docs: list[Document] = []
             for aid in arxiv_ids:
                 doc = self.loader.load_single(aid)
@@ -117,8 +127,13 @@ class RAGPipeline:
         logger.info("Pipeline ingestion complete. Ready to query.")
 
     def save_index(self, path: str = "data/embeddings/faiss.index") -> None:
-        """Persist the FAISS index to disk for reloading without re-ingestion."""
+        """Persist the FAISS index and chunks to disk for reloading without re-ingestion."""
         self.index.save(path)
+        # Save chunks alongside the index so query-only runs can reload state
+        chunks_path = Path(path).with_suffix(".chunks.pkl")
+        with open(chunks_path, "wb") as f:
+            pickle.dump(self._chunks, f)
+        logger.info("Chunks saved to %s", chunks_path)
 
     def load_index(
         self,
@@ -131,14 +146,20 @@ class RAGPipeline:
         Args:
             index_path: path to saved FAISS index file.
             chunks:     chunk list matching the index order.
-                        If None, uses self._chunks (must have been set previously).
+                        If None, loads from .chunks.pkl or uses self._chunks.
         """
         self.index.load(index_path)
+        if chunks is None and not self._chunks:
+            chunks_path = Path(index_path).with_suffix(".chunks.pkl")
+            if chunks_path.exists():
+                with open(chunks_path, "rb") as f:
+                    self._chunks = pickle.load(f)
+                logger.info("Loaded %d chunks from %s", len(self._chunks), chunks_path)
+            else:
+                raise RuntimeError(
+                    f"No chunks available. {chunks_path} not found. Run ingest() first."
+                )
         chunks = chunks or self._chunks
-        if not chunks:
-            raise RuntimeError(
-                "No chunks available. Either pass chunks= or call ingest() first."
-            )
         self._retriever = Retriever(
             index=self.index,
             chunks=chunks,
@@ -249,6 +270,14 @@ def main():
         "--arxiv-ids", nargs="+", metavar="ID",
         help="Specific arXiv IDs to ingest (default: fetch from config categories)"
     )
+    parser.add_argument(
+        "--local", action="store_true",
+        help="Load PDFs from data/papers/ directory instead of arXiv API (offline mode)"
+    )
+    parser.add_argument(
+        "--pdf-dir", type=str, default=None,
+        help="Directory containing local PDFs (default: config data_dir)"
+    )
     args = parser.parse_args()
 
     with open(args.config) as f:
@@ -257,8 +286,22 @@ def main():
     pipeline = RAGPipeline(config)
 
     if args.ingest:
-        pipeline.ingest(arxiv_ids=args.arxiv_ids)
+        pipeline.ingest(
+            arxiv_ids=args.arxiv_ids,
+            local=args.local,
+            pdf_dir=args.pdf_dir,
+        )
         pipeline.save_index()
+
+    # Auto-load saved index if querying without --ingest
+    if args.query and not args.ingest:
+        index_path = "data/embeddings/faiss.index"
+        if Path(index_path).exists():
+            logger.info("Loading saved index from %s", index_path)
+            pipeline.load_index(index_path)
+        else:
+            logger.error("No saved index found. Run with --ingest first.")
+            return
 
     if args.query:
         answer = pipeline.query(args.query)

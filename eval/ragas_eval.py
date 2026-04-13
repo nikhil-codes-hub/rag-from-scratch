@@ -65,6 +65,9 @@ def build_ragas_dataset(pipeline, labeled_pairs: list[dict], n: int) -> "Dataset
 
 
 def main():
+    from dotenv import load_dotenv
+    load_dotenv()
+
     logging.basicConfig(level=logging.INFO, format="%(levelname)s — %(message)s")
 
     parser = argparse.ArgumentParser(description="RAGAS evaluation for RAG pipeline")

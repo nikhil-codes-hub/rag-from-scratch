@@ -21,7 +21,9 @@ The goal is deep understanding of every design decision, not rapid delivery.
 - sentence-transformers (BGE embeddings + cross-encoder)
 - pdfplumber (PDF parsing)
 - RAGAS (evaluation only — not pipeline)
-- Ollama or OpenAI (LLM — pluggable, not core)
+- Ollama, OpenAI, or Azure OpenAI (LLM — pluggable, not core)
+- azure-identity (Azure AD token auth for Azure OpenAI)
+- python-dotenv (environment variable management)
 
 **Never use:** LangChain, LlamaIndex, Haystack, or any RAG framework.
 
@@ -249,8 +251,11 @@ class Evaluator:
 
 **File:** `generator/generator.py`
 
-- Support two backends: Ollama (local) and OpenAI (cloud)
-- Pluggable — swap backends without changing pipeline code
+- Support three backends: Ollama (local), OpenAI (cloud), and Azure OpenAI (cloud with AD auth)
+- Pluggable — swap backends via `config.yaml` without changing pipeline code
+- Azure OpenAI supports two auth modes:
+  - **Azure AD (Entra ID) token auth** — uses `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET` via `ClientSecretCredential`
+  - **API key auth** — falls back to `AZURE_OPENAI_API_KEY` if tenant vars are absent
 - Prompt template must include: query + top-5 retrieved chunks + instruction to cite sources
 
 ```python
@@ -307,14 +312,43 @@ class RAGPipeline:
 
 Config-driven — all parameters in `config.yaml`:
 ```yaml
-chunking_strategy: sentence_aware
-chunk_size: 400
-embedding_model: BAAI/bge-base-en-v1.5
-index_type: flat
-retriever_k: 10
-reranker_top_n: 5
-llm_backend: ollama
-llm_model: llama3
+chunking:
+  strategy: sentence_aware
+  chunk_size: 400
+embeddings:
+  model: sentence-transformers/all-MiniLM-L6-v2  # or BAAI/bge-base-en-v1.5
+index:
+  type: flat
+retriever:
+  k: 10
+reranker:
+  model: BAAI/bge-reranker-v2-m3
+  top_n: 5
+llm:
+  backend: azure_openai  # ollama | openai | azure_openai
+```
+
+Environment variables (via `.env` file, loaded by `python-dotenv`):
+```bash
+# Azure OpenAI (AD token auth)
+AZURE_TENANT_ID=<tenant-id>
+AZURE_CLIENT_ID=<client-id>
+AZURE_CLIENT_SECRET=<client-secret>
+AZURE_OPENAI_ENDPOINT=https://<resource>.openai.azure.com
+AZURE_OPENAI_DEPLOYMENT=gpt-4o
+AZURE_OPENAI_API_VERSION=2024-12-01-preview
+
+# Offline mode (behind VPN/firewall)
+HF_HUB_OFFLINE=1
+TRANSFORMERS_OFFLINE=1
+```
+
+CLI supports offline ingestion from local PDFs:
+```bash
+# Ingest from local PDFs (no network)
+python -m pipeline --config config.yaml --ingest --local
+# Query (auto-loads saved index)
+python -m pipeline --config config.yaml --query "What is attention?"
 ```
 
 ---
@@ -348,17 +382,19 @@ rag-from-scratch/
 ├── README.md
 ├── config.yaml
 ├── requirements.txt
+├── .env                   # credentials (gitignored)
+├── .gitignore
 ├── pipeline.py
 ├── loader/
 │   ├── __init__.py
-│   └── arxiv_loader.py
+│   └── arxiv_loader.py    # arXiv API + load_local() for offline PDFs
 ├── chunking/
 │   ├── __init__.py
 │   ├── chunker.py
 │   └── compare_strategies.py
 ├── embeddings/
 │   ├── __init__.py
-│   └── bge_embedder.py
+│   └── bge_embedder.py    # configurable model, BGE prefix auto-detection
 ├── index/
 │   ├── __init__.py
 │   └── faiss_index.py
@@ -370,15 +406,17 @@ rag-from-scratch/
 │   └── cross_encoder_reranker.py
 ├── generator/
 │   ├── __init__.py
-│   └── generator.py
+│   └── generator.py       # Ollama + OpenAI + Azure OpenAI (AD token auth)
 ├── eval/
 │   ├── __init__.py
 │   ├── evaluator.py
 │   ├── ragas_eval.py
-│   └── labeled_pairs.json
+│   └── labeled_pairs.json # 200 labeled query-document pairs
+├── docs/
+│   └── labeled_pairs_reference.md
 ├── data/
-│   ├── papers/          # downloaded PDFs
-│   └── embeddings/      # cached .npy files
+│   ├── papers/            # local PDFs for offline ingestion
+│   └── embeddings/        # cached .npy, .index, .chunks.pkl
 └── tests/
     ├── test_loader.py
     ├── test_chunking.py
@@ -391,12 +429,15 @@ rag-from-scratch/
 
 ## What Success Looks Like
 
-1. End-to-end pipeline runs on 100+ arXiv papers
-2. Evaluation framework with 200 labeled pairs
-3. Recall@5 > 90%, Precision@5 > 85%
-4. Chunking strategy comparison with numbers
-5. Clean README that a senior engineer can read in 5 minutes and understand every decision
-6. No framework dependencies in the core pipeline
+1. ✅ End-to-end pipeline runs on arXiv papers (online or offline from local PDFs)
+2. ✅ Evaluation framework with 200 labeled pairs
+3. Recall@5 > 90%, Precision@5 > 85% (tuning in progress)
+4. Chunking strategy comparison with numbers (pending)
+5. ✅ Clean README that a senior engineer can read in 5 minutes and understand every decision
+6. ✅ No framework dependencies in the core pipeline
+7. ✅ Azure OpenAI with AD token auth (service principal)
+8. ✅ Offline mode: local PDFs + cached HuggingFace models (no network required)
+9. ✅ Persistent index: query without re-ingestion
 
 ---
 

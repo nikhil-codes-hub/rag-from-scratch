@@ -132,6 +132,53 @@ class ArxivLoader:
             return None
         return self._process_paper(results[0])
 
+    def load_local(self, pdf_dir: Optional[str] = None) -> list["Document"]:
+        """
+        Load papers from local PDF files — no network required.
+
+        PDF filenames are used as doc_id (minus .pdf extension).
+        Place PDFs in data/papers/ (or the configured data_dir).
+
+        Args:
+            pdf_dir: optional override for the directory to scan.
+
+        Returns:
+            List of Document objects parsed from local PDFs.
+        """
+        scan_dir = Path(pdf_dir) if pdf_dir else self.data_dir
+        if not scan_dir.exists():
+            logger.warning("PDF directory does not exist: %s", scan_dir)
+            return []
+
+        pdf_files = sorted(scan_dir.glob("*.pdf"))
+        if not pdf_files:
+            logger.warning("No PDF files found in %s", scan_dir)
+            return []
+
+        documents: list[Document] = []
+        for pdf_path in pdf_files:
+            doc_id = pdf_path.stem  # filename without .pdf
+            try:
+                text = self._parse_pdf(pdf_path)
+            except Exception as exc:
+                logger.warning("PDF parse failed for %s: %s", pdf_path.name, exc)
+                continue
+
+            if not text.strip():
+                logger.warning("Empty text extracted for %s — skipping", pdf_path.name)
+                continue
+
+            documents.append(Document(
+                doc_id=doc_id,
+                title=doc_id,  # no metadata available from local files
+                text=text,
+                metadata={"source": str(pdf_path)},
+            ))
+            logger.info("[%d] Loaded local PDF: %s", len(documents), pdf_path.name)
+
+        logger.info("Loaded %d documents from local PDFs", len(documents))
+        return documents
+
     # ------------------------------------------------------------------
     # Internal helpers
     # ------------------------------------------------------------------
